@@ -1,0 +1,97 @@
+{
+  "name": "agentpark",
+  "displayName": "Agent Park",
+  "version": "1.1.2",
+  "description": "Your Agent Park workspace's memory in Claude: memory tools, ten skills (search, remember, forget, handoff, standup, digest, timeline, figures, workspace, how it works) and a recall agent; in Claude Code, memory added for each prompt and each file Claude opens, the repository's last handoff, Agent Park's working conventions when you turn them on, and a status row with your figures.",
+  "author": {
+    "name": "Spinabot Inc",
+    "url": "https://agentpark.si"
+  },
+  "homepage": "https://agentpark.si",
+  "repository": "https://github.com/spinabot/agentpark-plugin",
+  "license": "LicenseRef-Agent-Park-Plugin",
+  "keywords": [
+    "memory",
+    "agent park",
+    "team memory",
+    "recall",
+    "workspace",
+    "handoff",
+    "standup"
+  ],
+  "icon": "./icon.png",
+  "documentationUrl": "https://agentpark.si/plugins/security",
+  "supportUrl": "https://agentpark.si/support",
+  "privacyPolicyUrl": "https://agentpark.si/privacy",
+  "termsOfServiceUrl": "https://agentpark.si/terms",
+  "engines": {
+    "claude-code": ">=2.1.331"
+  },
+  "network": {
+    "hosts": [
+      "app.agentpark.si"
+    ]
+  },
+  "userConfig": {
+    "ruleset": {
+      "type": "string",
+      "title": "Working conventions",
+      "description": "on gives Claude Agent Park's short text of working conventions with the first message of each conversation; off, the default, does not.",
+      "options": [
+        "on",
+        "off"
+      ],
+      "default": "off"
+    },
+    "file_memory": {
+      "type": "string",
+      "title": "Memory for files Claude opens",
+      "description": "on adds what your workspace's memory holds about a file when Claude opens or changes it (only the file's path inside your project is sent, never its contents); off does not.",
+      "options": [
+        "on",
+        "off"
+      ],
+      "default": "on"
+    },
+    "status_row": {
+      "type": "string",
+      "title": "Status row above the prompt",
+      "description": "on shows Agent Park's row above the prompt: connected or not, your workspace, your figures, and what memory is doing.",
+      "options": [
+        "on",
+        "off"
+      ],
+      "default": "on"
+    },
+    "spinner": {
+      "type": "string",
+      "title": "Memory activity in the spinner",
+      "description": "on adds what Agent Park is doing (recalling, looking up a file, saving a session note) after the spinner while Claude works.",
+      "options": [
+        "on",
+        "off"
+      ],
+      "default": "on"
+    },
+    "answer_line": {
+      "type": "string",
+      "title": "Line under answers",
+      "description": "on shows a dim line under an answer that Agent Park's memory went with (\"Agent Park memory from Harbour: 2 notes for your prompt\"). Claude never reads it.",
+      "options": [
+        "on",
+        "off"
+      ],
+      "default": "on"
+    },
+    "tour": {
+      "type": "string",
+      "title": "First-run tour",
+      "description": "on shows three short hints under the status row the first time (/agentpark:tour replays them).",
+      "options": [
+        "on",
+        "off"
+      ],
+      "default": "on"
+    }
+  }
+}

@@ -1,0 +1,30 @@
+---
+name: how-it-works
+description: How Agent Park memory works in Claude: what it sends and keeps, privacy, and how to turn parts of it off.
+---
+
+# How Agent Park works in Claude
+
+Answer from this page; do not guess beyond it.
+
+- **What it is**: the person's Agent Park workspace memory (their own saves, their team's decisions and conventions),
+  reached through one connection to `https://app.agentpark.si/mcp`, signed in once on agentpark.si.
+- **What leaves the computer** (Claude Code): each typed prompt, its first 2,000 characters after secrets are removed on
+  the computer; the path inside the project of a file Claude opens (never its contents); the repository's name at a
+  session's start; numbers only after each turn (token counts, the plan's usage percentages); and, only when the person
+  turned session notes on, a short session note. Never a file's contents, a command's output or Claude's answers.
+- **What it adds for Claude**: notes from memory that match a prompt or a file, the last handoff for the repository, and,
+  only when the person turned them on (`ruleset`, off by default), Agent Park's working conventions at the start of a
+  conversation; all marked as Agent Park's, for Claude only.
+- **What is kept**: what the person or their team saves, and session notes when turned on; each person decides about
+  their own. Agent Park's privacy page: https://agentpark.si/privacy.
+
+- **Remembering**: a plain request to remember something goes to the person's Agent Park memory, not Claude's own memory;
+  naming CLAUDE.md or `/memory` in the request keeps it in Claude's own memory.
+
+## Turning things off
+
+- In Claude Code, `/config` for this plugin: `ruleset` (working conventions), `file_memory`, `status_row`, `spinner`,
+  `answer_line`, `tour`.
+- On the Agent Park Plugins page: session notes, pausing a connection, or removing it.
+- Turning the plugin off in `/plugin` stops all of it; the memory itself stays in Agent Park.
