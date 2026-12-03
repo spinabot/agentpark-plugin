@@ -1,8 +1,8 @@
 {
   "name": "agentpark",
   "displayName": "Agent Park",
-  "version": "1.1.2",
-  "description": "Your Agent Park workspace's memory in Claude: memory tools, ten skills (search, remember, forget, handoff, standup, digest, timeline, figures, workspace, how it works) and a recall agent; in Claude Code, memory added for each prompt and each file Claude opens, the repository's last handoff, Agent Park's working conventions when you turn them on, and a status row with your figures.",
+  "version": "1.2.0",
+  "description": "Your Agent Park workspace's memory in Claude: memory tools, ten skills (search, remember, forget, handoff, standup, digest, timeline, figures, workspace, how it works) and a recall agent; in Claude Code, the repository's last handoff and what earlier sessions did there, its records added for the prompts you type and the files Claude opens, Agent Park's working conventions when you turn them on, and a status row with your figures.",
   "author": {
     "name": "Spinabot Inc",
     "url": "https://agentpark.si"

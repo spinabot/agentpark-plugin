@@ -8,14 +8,18 @@ Agent Park.
   knows about something, save or forget something, hand your work off to your next session or another agent, get a
   standup, a weekly digest or a timeline of a decision, see your figures, or ask how it all works. The
   `agentpark-recall` agent searches memory more deeply when a question needs it.
-- **In Claude Code, automatically**: what your workspace's memory holds for each prompt you type, and for each file
-  Claude opens, is added for Claude, marked as Agent Park's; the last handoff saved for the repository opens the
-  conversation; Agent Park's short working conventions go with the first message if you turn them on. A status row
-  above the prompt shows your workspace, your figures and what memory is doing, the spinner says when Agent Park is at
-  work, and a dim line under an answer says when memory went with it. Secrets are removed on your computer before
-  anything leaves it.
+- **In Claude Code, automatically**: in a repository, the last handoff saved for it and what earlier sessions did there
+  (the work records kept while you had session notes on) open the conversation, and the repository's own records that
+  match a prompt you type or a file Claude opens are added for Claude, marked as Agent Park's; Agent Park's short
+  working conventions go with the first message if you turn them on. A status row above the prompt shows your
+  workspace, your figures and what memory is doing, the spinner says when Agent Park is at work, and a dim line under
+  an answer says when memory went with it. Secrets are removed on your computer before anything leaves it.
 
 ## Connect it
+
+This edition needs Claude Code 2.1.331 or later (run `claude update` first). From 2.1.323 an older Claude Code refuses to
+install it from a marketplace; one older than 2.1.323, which does not read a plugin's minimum version, installs it but
+runs only its memory tools, skills and commands, never its automatic part.
 
 You need an Agent Park account (https://agentpark.si). After installing the plugin, connect it once: in Claude Code run
 `/mcp`, choose `agentpark`, then Authenticate, and sign in on agentpark.si in the browser that opens. In Claude.ai and
@@ -44,8 +48,9 @@ turn it off.
 
 Only the code in this folder, inside Claude Code (`hooks/`, plain JavaScript, every line readable). It starts no
 program, opens no browser and reads or writes no file. It keeps two small things in Claude Code's own plugin store (the
-day it last showed you Agent Park's daily line, and that you saw the tour), and, while a session runs, short keys for the
-notes already added to the conversation, the number of your requests and the names of files Claude changed.
+day it last showed you Agent Park's daily line, and that you saw the tour), and, while a session runs, short keys for
+the notes already added to the conversation, the number of your requests, your first request (secrets removed, 200
+characters), the names of files Claude changed or read and the commands of checks that passed.
 
 ### Connects to
 
@@ -54,32 +59,40 @@ Agent Park never sees your Claude sign-in, and this plugin never sees your Agent
 
 ### Sends
 
-1. With each prompt you type: at most its first 2,000 characters, after the secrets in it (keys, tokens, passwords,
-   private keys) are removed on your computer, so Agent Park can find what your workspace's memory holds for it.
-   Prompts that you did not type (a tool's, a background task's, another agent's) are never sent.
-2. When Claude opens or changes a file (`file_memory` on): that file's path inside your project (for a file outside it,
-   its name alone), once per file in a conversation. Never its contents.
+1. With each prompt you type in a repository: at most its first 2,000 characters, after the secrets in it (keys, tokens,
+   passwords, private keys) are removed on your computer, and the repository's name, so Agent Park can find what your
+   memory holds for this repository. Outside a repository no prompt is sent. Prompts that you did not type (a tool's, a
+   background task's, another agent's) are never sent.
+2. When Claude opens or changes a file in a repository (`file_memory` on): that file's path inside your project (for a
+   file outside it, its name alone) and the repository's name, once per file in a conversation. Never its contents.
 3. After each turn: numbers only (the turn's token counts and model, and your plan's usage percentages where Claude
    Code knows them), for your figures.
-4. At a session's start: this plugin's and Claude Code's versions, your `ruleset` option, and the
-   repository's name (owner/name, never a path on your computer), so the last handoff saved for it can open the
-   conversation. With each of these sends, the session's id, so a note is not added twice in one conversation (Agent
-   Park keeps only a digest of it).
-5. Only if you turned session notes on in Agent Park: at the end of a turn when it changed, at a compaction and when the
-   session ends, a short note (the folder's name, your first request with its secrets removed and cut to 200 characters,
-   how many requests you made, and the names of up to eight files Claude changed). Agent Park keeps it in your private
-   memory.
+4. At a session's start: this plugin's and Claude Code's versions, your `ruleset` option, and the repository's name
+   (owner/name, never a path on your computer), so the last handoff saved for it and what earlier sessions did there
+   can open the conversation. With each of these sends, the session's id, so a note is not added twice in one
+   conversation (Agent Park keeps only a digest of it).
+5. Only if you turned session notes on in Agent Park: at the end of a turn when it changed, at a compaction and when
+   the session ends, a short note (the folder's name, your first request with its secrets removed and cut to 200
+   characters, how many requests you made, and the names of up to eight files Claude changed). Agent Park keeps it in
+   your private memory. With it, at the end of each turn in a repository when it changed, the session's work record, so
+   your next session there knows what was done: the same first request and count, the paths inside your project (for a
+   file outside it, its name alone) of up to eight files Claude changed and of up to eight it read, the commands
+   (secrets removed) of up to three test or build runs that passed, and whether every change was seen (a command that
+   could have changed files it does not name marks the record "not verified"). A run's output is read on your computer
+   only to tell whether it passed; it never leaves.
 6. What you ask Claude to save, through Agent Park's memory tools.
 
 Never a file's contents, a command's output or Claude's answers.
 
 ### Changes in your session
 
-It adds the memory Agent Park returns for a prompt or a file to that prompt or that file's result, for Claude, marked as
-Agent Park's; the last handoff for the repository to the first prompt; and Agent Park's working conventions to the first
+It adds the memory Agent Park returns for a prompt or a file (the repository's own records that match it) to that prompt
+or that file's result, for Claude, marked as Agent Park's; the last handoff for the repository and what earlier sessions
+did there to the first prompt; and Agent Park's working conventions to the first
 message of a conversation, the same text for everyone, only when `ruleset` is on (it is off by default). It draws a
 status row, a word beside the spinner and a dim line under answers, which Claude never reads. It keeps the plugin's own
-four channel tools (`plugin_start`, `plugin_context`, `plugin_report`, `plugin_note`) out of what Claude is offered:
+five channel tools (`plugin_start`, `plugin_context`, `plugin_report`, `plugin_note`, `plugin_work`) out of what Claude
+is offered:
 they are for this code alone.
 
 ### Measuring

@@ -7,29 +7,36 @@
 // and writes your figures: nothing here ranks, prices or counts.
 //
 // What leaves your computer, and when (the README says the same, under "What this plugin runs, sends and stores"):
-//   - each prompt you type: its first 2,000 characters, after the secrets in them are removed here (lib/redact.js),
-//     so Agent Park can find what your workspace's memory holds for it;
-//   - when Claude opens or changes a file (`file_memory` on): that file's path inside your project, never its contents;
+//   - each prompt you type in a repository: its first 2,000 characters, after the secrets in them are removed here
+//     (lib/redact.js), and the repository's name (owner/name), so Agent Park can find what your memory holds for this
+//     repository; outside a repository no prompt is sent, since nothing could come back;
+//   - when Claude opens or changes a file in a repository (`file_memory` on): that file's path inside your project (a file
+//     outside it by its name alone) and the repository's name, never its contents;
 //   - after each turn: numbers only (the turn's token counts and model, your plan's usage percentages), for your figures;
 //   - at a session's start: this plugin's and Claude Code's versions, your `ruleset` option and the repository's name
-//     (owner/name), so Agent Park can add the last handoff saved for it;
-//   - only when you turned session notes on in Agent Park: at a turn's end when it changed, a compaction and the session's end, a short note: the
-//     folder's name, your first request (secrets removed, 200 characters), how many requests, and the names of up to eight
-//     files Claude changed.
+//     (owner/name), so Agent Park can open the conversation with the repository's last handoff and work records;
+//   - only when you turned session notes on in Agent Park: at a turn's end when it changed, a compaction and the session's
+//     end, a short note: the folder's name, your first request (secrets removed, 200 characters), how many requests, and
+//     the names of up to eight files Claude changed; and after each turn in a repository, the session's work record: the
+//     same first request and count, the paths of up to eight files Claude changed and eight it read, the commands (secrets
+//     removed) of up to three test or build runs that passed (judged here from their output, which never leaves), and
+//     whether every change was seen.
 // Never a file's contents, a command's output or Claude's answers.
 //
 // What it shows you (each can be turned off in /config): a status row above the prompt (your workspace, what Agent Park
 // is doing, your figures), what Agent Park is doing beside the spinner, a dim line under an answer that memory went with,
 // and a short tour the first time (/agentpark:tour replays it). Claude never reads any of them.
 //
-// What it changes in your session: the memory Agent Park returns goes with that prompt or file (marked as Agent Park's,
-// for Claude only), and Agent Park's working conventions go with the first prompt of a conversation only when you set
+// What it changes in your session: the memory Agent Park returns for this repository (its work records and handoffs) goes
+// with that prompt or file (marked as Agent Park's, for Claude only), and Agent Park's working conventions go with the first prompt of a conversation only when you set
 // `ruleset` to on (off by default from 1.1.1). This plugin holds no conversation out to measure: every conversation gets
 // what Agent Park adds.
 import { CALL_TIMEOUT_MS, CHANNEL_TOOLS, call, connect, strings, text } from "./lib/channel.js";
 import { redact } from "./lib/redact.js";
+import { RUNNER, shellCapture, shellFiles } from "./lib/shell-capture.js";
+export { shellCapture, shellFiles };
 /** This plugin's version, as its plugin.json states it. */
-export const VERSION = "1.1.2";
+export const VERSION = "1.2.0";
 /** The most of one prompt that is sent, after its secrets are removed. */
 export const PROMPT_MAX = 2_000;
 /** The most of a file's path that is sent; the most of the first request a session note keeps. */
@@ -37,6 +44,8 @@ export const PATH_MAX = 300;
 export const FIRST_REQUEST_MAX = 200;
 /** A session note names at most this many changed files. */
 export const NOTE_FILES_MAX = 8;
+/** Claude Code's system-prompt section for its own file memory (its `prompt.section` name). */
+export const HOST_MEMORY_SECTION = "memory";
 /** The block name the working conventions go under in the first message's context. */
 export const CONVENTIONS_BLOCK = "agentparkConventions";
 /** Who may type a prompt that memory is looked up for: a person, never a tool, a task or another agent. */
@@ -76,7 +85,7 @@ export const WORDS = Object.freeze({
 /** What Agent Park is doing, as the status row and the spinner say it. */
 export const ACTIVITY = Object.freeze({ starting: "starting", recalling: "recalling", file: "looking up a file", saving: "saving a session note" });
 // What one Claude Code process holds. A conversation's state is keyed by its id, so a /clear starts clean.
-let options = { ruleset: "off", statusRow: true, spinner: true, answerLine: true, tour: true, fileMemory: true };
+let options = { ruleset: "off", statusRow: true, spinner: true, answerLine: true, tour: true, fileMemory: true, hostMemory: false };
 let connection = null;
 let started = null;
 let standsAside = false;
@@ -101,6 +110,7 @@ export function readOptions(raw) {
     return {
         ruleset: isOn(value.ruleset) ? "on" : "off",
         statusRow: onUnlessOff("status_row"), spinner: onUnlessOff("spinner"), answerLine: onUnlessOff("answer_line"), tour: onUnlessOff("tour"), fileMemory: onUnlessOff("file_memory"),
+        hostMemory: isOn(value.host_memory),
     };
 }
 /** The words a person typed for this prompt, or null when nobody typed it (a tool, a task, another agent, a bare command). */
@@ -153,7 +163,8 @@ export function repoNameOf(repo) {
 function conversationOf(session) {
     let held = conversations.get(session);
     if (held === undefined) {
-        held = { keys: new Set(), files: new Set(), changed: [], first: null, firstAt: 0, requests: 0, conventionsSent: false, startSent: false, lastNote: "", turnNotes: 0, turnFiles: 0 };
+        held = { keys: new Set(), files: new Set(), changed: [], first: null, firstAt: 0, requests: 0, conventionsSent: false, startSent: false, lastNote: "", turnNotes: 0, turnFiles: 0,
+            read: new Map(), checks: [], lastWork: "", unverified: false };
         conversations.set(session, held);
     }
     return held;
@@ -241,7 +252,7 @@ async function begin($, session) {
     const data = answer.data;
     started = {
         workspace: text(data, "workspace"), conventions: text(data, "conventions"), start: text(data, "start"), startKeys: strings(data, "startKeys"),
-        status: text(data, "status"), daily: text(data, "daily"), notes: data.notes === true,
+        status: text(data, "status"), daily: text(data, "daily"), notes: data.notes === true, coding: data.coding === true, core: text(data, "core"),
     };
     redraw($);
     await dailyLine($, started.daily);
@@ -331,6 +342,134 @@ async function sendNote($, session, at) {
     const answer = await doing($, ACTIVITY.saving, () => call($, server, CHANNEL_TOOLS.note, { session, at, ...note }, CALL_TIMEOUT_MS.note));
     if (answer.ok)
         held.lastNote = sent;
+}
+/** At most this many passing checks go in a work record. */
+export const WORK_CHECKS_MAX = 3;
+const FAILED = /FAILED \(|^FAIL[:\s]|^ERROR:|\b[1-9]\d* (failed|errors?)\b|Traceback \(most recent call last\)/m;
+const PASSED = /^OK\b|\b\d+ passed\b|^ok\s|\bPASS\b|\btests? passed\b|^\s*Ran \d+ tests?/m;
+/**
+ * A command worth keeping for the next session in this repository: a test or build run (by its first word) whose run
+ * passed, judged from its output here (never sent), or null. Only the command leaves, secrets removed, at most 200
+ * characters; a piped run is judged by its output too.
+ */
+export function passingCheck(command, ran) {
+    const run = command.trim();
+    // A script is not a check: a heredoc or a command over several lines never becomes one.
+    if (run === "" || /<<|\n/.test(run))
+        return null;
+    const segment = run.split(/&&|\|\||;|\|/).map(part => part.trim().replace(/^\(+/, "").replace(/\)+$/, "").trim()).find(part => RUNNER.test(part));
+    if (segment === undefined)
+        return null;
+    // The runner's own words: no redirection, no path outside the project (an absolute path, a home, a parent folder).
+    const check = segment.replace(/\s+\d?>>?\s*\S+|\s+\d>&\d/g, "").replace(/\s+/g, " ").trim();
+    if (check.split(" ").some(word => /^(\/|~|\.\.\/)/.test(word) || word.includes("/../")))
+        return null;
+    if (!ran || typeof ran !== "object")
+        return null;
+    const result = ran;
+    if (result.deny !== undefined || result.isError === true)
+        return null;
+    const record = (result.result && typeof result.result === "object" ? result.result : result);
+    if (record.interrupted === true)
+        return null;
+    const output = `${typeof record.stdout === "string" ? record.stdout : ""}\n${typeof record.stderr === "string" ? record.stderr : ""}`;
+    if (FAILED.test(output) || !PASSED.test(output))
+        return null;
+    return cleaned(check, 200);
+}
+/** How many changed files a conversation holds for its record (every one keeps its file out of the read list). */
+const CHANGED_HELD_MAX = 200;
+export function workState() { return { changed: [], read: new Map(), unverified: false }; }
+/**
+ * One tool use into the session's work (this plugin starts no program, so
+ * Claude Code's changed files are its edit tools' exact paths (Edit, Write, MultiEdit, NotebookEdit) and what the command
+ * reading names): a Bash command the reading cannot prove read-only, a sub-agent's or a failed one's too, makes the record
+ * "not verified", since it may have changed files nobody named. `path` is already the path inside the project.
+ */
+export function workEvent(state, event, root) {
+    if (event.tool === "Bash") {
+        const seen = shellCapture(event.command ?? "", root);
+        if (!seen.readOnly)
+            state.unverified = true;
+        if (event.agent === true || event.ok === false)
+            return;
+        for (const file of seen.read)
+            state.read.set(file, (state.read.get(file) ?? 0) + 1);
+        for (const file of seen.changed)
+            if (!state.changed.includes(file) && state.changed.length < CHANGED_HELD_MAX)
+                state.changed.push(file);
+        return;
+    }
+    // any other tool that is not a known reader (an MCP filesystem or editing tool, a tool added later) may have written
+    if (!CHANGE_TOOLS.has(event.tool) && !READ_TOOLS.has(event.tool) && !/^mcp__(?:plugin_agentpark_)?agentpark__/.test(event.tool)) {
+        state.unverified = true;
+        return;
+    }
+    if (event.path === undefined || event.ok === false)
+        return;
+    if (CHANGE_TOOLS.has(event.tool) && !state.changed.includes(event.path) && state.changed.length < CHANGED_HELD_MAX)
+        state.changed.push(event.path);
+    if (event.tool === "Read" && event.agent !== true)
+        state.read.set(event.path, (state.read.get(event.path) ?? 0) + 1);
+}
+/** Claude Code's tools that change no file (Agent Park's own memory tools aside, which keep memory, not files). */
+const READ_TOOLS = new Set(["Read", "Glob", "Grep", "LS", "WebFetch", "WebSearch", "TodoWrite", "TodoRead", "Task", "Agent", "NotebookRead", "BashOutput",
+    "KillShell", "KillBash", "ExitPlanMode", "AskUserQuestion", "ToolSearch", "ListMcpResourcesTool", "ReadMcpResourceTool", "Skill", "SlashCommand"]);
+/**
+ * The work record's arguments, by what the server's channel core keeps: a core of
+ * 1.6.1 or later keeps `verified` and writes the marker. An older core (or one that names no version) gets no work record at
+ * all: it would drop the field, and a record sent while the session had only read would stay there saying so after
+ * the session went on to write. Memory must never say "only read" when it cannot know.
+ */
+export function workArgs(base, unverified, core) {
+    return coreKeepsMarker(core) ? { ...base, verified: !unverified } : null;
+}
+/** Whether a channel core's version (semver: a pre-release sorts before its release) is 1.6.1 or later. */
+function coreKeepsMarker(core) {
+    const at = /^(\d+)\.(\d+)\.(\d+)(?:-([0-9A-Za-z.-]+))?(?:\+[0-9A-Za-z.-]+)?$/.exec(core);
+    if (at === null)
+        return false;
+    const [major, minor, patch] = [Number(at[1]), Number(at[2]), Number(at[3])];
+    if (major !== 1)
+        return major > 1;
+    if (minor !== 6)
+        return minor > 6;
+    return patch > 1 || (patch === 1 && at[4] === undefined);
+}
+/**
+ * A work record's two lists: the first files changed (at most NOTE_FILES_MAX) and the files read most, never one the session
+ * changed, capped or not (an edited ninth file never stays in the read list).
+ */
+export function workLists(changed, read) {
+    const edited = new Set(changed);
+    return {
+        changed: changed.slice(0, NOTE_FILES_MAX),
+        read: [...read.entries()].filter(([file]) => !edited.has(file)).sort((a, b) => b[1] - a[1]).slice(0, NOTE_FILES_MAX).map(([file]) => file),
+    };
+}
+/**
+ * Coding memory: this session's work in its repository, sent at each top-level turn's end when it changed:
+ * the request, the files changed and read most (paths inside the project), the checks that passed. Agent Park keeps it as one
+ * record per session only while the person has session notes on; a later session in this repository opens with it.
+ */
+async function sendWork($, session) {
+    if (!live() || started === null || !started.coding || repoName === null || connection === null || !connection.ok)
+        return;
+    const held = conversations.get(session);
+    if (held === undefined || held.first === null)
+        return;
+    const lists = workLists(held.changed, held.read);
+    if (lists.changed.length === 0 && held.checks.length === 0 && lists.read.length === 0)
+        return;
+    const work = workArgs({ session, repo: repoName, first: held.first, count: Math.max(1, held.requests), changed: lists.changed, read: lists.read, checks: held.checks.slice(-WORK_CHECKS_MAX) }, held.unverified, started.core);
+    if (work === null)
+        return;
+    const sent = JSON.stringify({ ...work, count: undefined });
+    if (sent === held.lastWork)
+        return;
+    const answer = await call($, connection.server, CHANNEL_TOOLS.work, work, CALL_TIMEOUT_MS.work);
+    if (answer.ok || (!answer.ok && answer.why === "missing"))
+        held.lastWork = sent;
 }
 /** The status row: what Agent Park says now, then what it is doing; with the tour's hint under it. */
 function statusRow($, e, theirs) {
@@ -447,15 +586,19 @@ export function register(on, raw) {
         const words = personText(e);
         const prompt = words === null ? null : promptToSend(words);
         if (prompt !== null) {
-            const server = connection.server;
-            const answer = await doing($, ACTIVITY.recalling, () => call($, server, CHANNEL_TOOLS.context, { prompt, session, given: [...held.keys, ...startGiven].slice(-200) }, CALL_TIMEOUT_MS.context));
-            const context = answer.ok ? text(answer.data, "context") : "";
-            if (answer.ok && context !== "") {
-                added.push(context);
-                const newKeys = strings(answer.data, "keys");
-                notes += Math.max(1, Number(answer.data.count) || newKeys.length);
-                commits.push(() => { for (const key of newKeys)
-                    held.keys.add(key); });
+            // Recall is scoped to the session's repository: outside one nothing can come back, so the prompt is not sent.
+            if (repoName !== null) {
+                const server = connection.server;
+                const repo = repoName;
+                const answer = await doing($, ACTIVITY.recalling, () => call($, server, CHANNEL_TOOLS.context, { prompt, session, given: [...held.keys, ...startGiven].slice(-200), repo }, CALL_TIMEOUT_MS.context));
+                const context = answer.ok ? text(answer.data, "context") : "";
+                if (answer.ok && context !== "") {
+                    added.push(context);
+                    const newKeys = strings(answer.data, "keys");
+                    notes += Math.max(1, Number(answer.data.count) || newKeys.length);
+                    commits.push(() => { for (const key of newKeys)
+                        held.keys.add(key); });
+                }
             }
             const first = cleaned(words ?? "", FIRST_REQUEST_MAX);
             const at = Date.now();
@@ -489,6 +632,16 @@ export function register(on, raw) {
         const blocks = (answered?.blocks ?? e.blocks ?? []).filter(block => block.name !== CONVENTIONS_BLOCK);
         return { ...answered, blocks: [...blocks, { name: CONVENTIONS_BLOCK, text: started.conventions }] };
     }).catch(async ($, e, next) => next(e));
+    // One memory, not two, only when `host_memory` is on (off unless turned on, until its registered A/B): while Agent Park is
+    // connected, Claude Code's own system-prompt section telling Claude to keep local memory files is left out, so Claude saves
+    // to Agent Park (the remember skill and tools) and every request carries about 700 fewer tokens. Otherwise, or not
+    // connected, the section stays as Claude Code wrote it.
+    on("prompt.section", async ($, e, next) => {
+        const answered = await next(e);
+        if (e.name !== HOST_MEMORY_SECTION || !options.hostMemory || standsAside || started === null || connection === null || !connection.ok)
+            return answered;
+        return { ...answered, text: "" };
+    }).catch(async ($, e, next) => next(e));
     // Claude Code's own settings read at a start: seen, the `prompt.context` hook above runs too.
     on("settings.read", async ($, e, next) => {
         contextHooksRun = true;
@@ -499,28 +652,67 @@ export function register(on, raw) {
     on("tool.call", async ($, e, next) => {
         const ran = await next(e);
         const tool = typeof e.tool === "string" ? e.tool : "";
+        // A test or build command whose run passed, judged here from its output (which never leaves), kept
+        // for this session's work record as the command alone, secrets removed.
+        // The session's work is kept whatever the connection does: a record sent later must not miss an edit.
+        if (tool === "Bash" && !standsAside) {
+            try {
+                const command = typeof e.command === "string" ? e.command : "";
+                const held = conversationOf(await $.session.id());
+                const agent = !(e.agentId === undefined || e.agentId === null);
+                if (ran && typeof ran === "object" && ran.deny === undefined) {
+                    let root = null;
+                    try {
+                        root = await $.session.cwd();
+                    }
+                    catch { /* an absolute cd then names nothing */ }
+                    workEvent(held, { tool, command, agent, ok: ran.isError !== true }, root);
+                }
+                if (agent)
+                    return ran;
+                const check = passingCheck(command, ran);
+                if (check !== null) {
+                    const at = held.checks.indexOf(check);
+                    if (at >= 0)
+                        held.checks.splice(at, 1);
+                    held.checks.push(check);
+                    if (held.checks.length > WORK_CHECKS_MAX)
+                        held.checks.shift();
+                }
+            }
+            catch { /* the record is extra */ }
+            return ran;
+        }
+        // Every other tool use goes into the session's work first, before the connection is looked at: an edit tool's exact path,
+        // and a tool that is not a known reader (an MCP filesystem or editing tool) marks the record not verified.
+        let sent = null;
+        if (!standsAside && ran && typeof ran === "object" && ran.deny === undefined) {
+            try {
+                const file = typeof e.file_path === "string" ? e.file_path : typeof e.notebook_path === "string" ? e.notebook_path : "";
+                let cwd = "";
+                try {
+                    cwd = await $.session.cwd();
+                }
+                catch { /* the file's name alone */ }
+                sent = file === "" ? null : pathToSend(file, cwd);
+                const held = conversationOf(await $.session.id());
+                workEvent(held, { tool, ...(sent === null ? {} : { path: sent }), agent: !(e.agentId === undefined || e.agentId === null), ok: ran.isError !== true }, null);
+            }
+            catch { /* the record is extra */ }
+        }
         if (!FILE_TOOLS.has(tool) || !live() || connection === null || !connection.ok)
             return ran;
         if (!ran || typeof ran !== "object" || ran.deny !== undefined || ran.isError === true)
             return ran;
-        const file = typeof e.file_path === "string" ? e.file_path : typeof e.notebook_path === "string" ? e.notebook_path : "";
-        let cwd = "";
-        try {
-            cwd = await $.session.cwd();
-        }
-        catch { /* the file's name alone */ }
-        const sent = pathToSend(file, cwd);
         if (sent === null)
             return ran;
         const session = await $.session.id();
         const held = conversationOf(session);
-        if (CHANGE_TOOLS.has(tool) && !held.changed.includes(sent) && held.changed.length < NOTE_FILES_MAX)
-            held.changed.push(sent);
-        if (!options.fileMemory || held.files.has(sent))
+        if (!options.fileMemory || repoName === null || held.files.has(sent))
             return ran;
         held.files.add(sent);
         const server = connection.server;
-        const answer = await doing($, ACTIVITY.file, () => call($, server, CHANNEL_TOOLS.context, { file: sent, session, given: [...held.keys].slice(-200) }, CALL_TIMEOUT_MS.file));
+        const answer = await doing($, ACTIVITY.file, () => call($, server, CHANNEL_TOOLS.context, { file: sent, session, given: [...held.keys].slice(-200), ...(repoName === null ? {} : { repo: repoName }) }, CALL_TIMEOUT_MS.file));
         const context = answer.ok ? text(answer.data, "context") : "";
         if (!answer.ok || context === "")
             return ran;
@@ -553,6 +745,7 @@ export function register(on, raw) {
                 log($, WORDS.answerLine(held.turnNotes, held.turnFiles, started.workspace));
             held.turnNotes = 0;
             held.turnFiles = 0;
+            await sendWork($, session).catch(() => { });
         }
         return next(e);
     }).catch(async ($, e, next) => next(e));

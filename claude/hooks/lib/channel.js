@@ -12,9 +12,9 @@
 /** The server's key in this plugin's .mcp.json. */
 export const SERVER_KEY = "agentpark";
 /** The tools the server lists for this plugin's connection only. The model is never offered them (agentpark.js). */
-export const CHANNEL_TOOLS = Object.freeze({ start: "plugin_start", context: "plugin_context", report: "plugin_report", note: "plugin_note" });
+export const CHANNEL_TOOLS = Object.freeze({ start: "plugin_start", context: "plugin_context", report: "plugin_report", note: "plugin_note", work: "plugin_work" });
 /** How long each call may take before the plugin goes on without its answer. */
-export const CALL_TIMEOUT_MS = Object.freeze({ start: 6_000, context: 4_000, file: 2_500, report: 4_000, note: 5_000 });
+export const CALL_TIMEOUT_MS = Object.freeze({ start: 6_000, context: 4_000, file: 2_500, report: 4_000, note: 5_000, work: 4_000 });
 /** Whether Agent Park's server is connected in this session. It never starts a sign-in: that is /mcp's. */
 export async function connect($) {
     let result;

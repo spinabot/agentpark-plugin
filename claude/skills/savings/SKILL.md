@@ -1,6 +1,6 @@
 ---
 name: savings
-description: The person's Agent Park figures: what it saves, whether memory pays for itself, how cost and tokens are counted.
+description: "The person's Agent Park figures: what it saves, whether memory pays for itself, how cost and tokens are counted."
 ---
 
 # Agent Park figures
