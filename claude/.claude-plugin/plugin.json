@@ -19,14 +19,9 @@
     "handoff",
     "standup"
   ],
-  "icon": "./icon.png",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://agentpark.si/plugins/security",
   "supportUrl": "https://agentpark.si/support",
   "privacyPolicyUrl": "https://agentpark.si/privacy",
-  "termsOfServiceUrl": "https://agentpark.si/terms",
-  "network": {
-    "hosts": [
-      "app.agentpark.si"
-    ]
-  }
+  "termsOfServiceUrl": "https://agentpark.si/terms"
 }
