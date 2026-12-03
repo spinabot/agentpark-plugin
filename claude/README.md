@@ -6,93 +6,74 @@ Agent Park.
 
 - **In Claude Code, Claude.ai and Cowork**: Agent Park's memory tools and ten skills. Ask Claude what your workspace
   knows about something, save or forget something, hand your work off to your next session or another agent, get a
-  standup, a weekly digest or a timeline of a decision, see your figures, or ask how it all works. The
+  standup, a weekly digest or a timeline of a decision, find where your figures are, or ask how it all works. The
   `agentpark-recall` agent searches memory more deeply when a question needs it.
-- **In Claude Code, automatically**: what your workspace's memory holds for each prompt you type, and for each file
-  Claude opens, is added for Claude, marked as Agent Park's; the last handoff saved for the repository opens the
-  conversation; Agent Park's short working conventions go with the first message if you turn them on. A status row
-  above the prompt shows your workspace, your figures and what memory is doing, the spinner says when Agent Park is at
-  work, and a dim line under an answer says when memory went with it. Secrets are removed on your computer before
-  anything leaves it.
+- **Claude decides when memory comes in**: this plugin adds nothing to a conversation by itself and runs no code on your
+  computer. Memory comes in only when Claude calls one of Agent Park's tools, for your request or a skill.
+
+Not in this plugin: memory added by itself for each prompt you type and each file Claude opens, the last handoff
+opening a conversation in a repository, Agent Park's working conventions, a status row above the prompt with your
+figures, and a line under answers. Those come with Agent Park's Claude Code edition from agentpark.si.
 
 ## Connect it
 
 You need an Agent Park account (https://agentpark.si). After installing the plugin, connect it once: in Claude Code run
 `/mcp`, choose `agentpark`, then Authenticate, and sign in on agentpark.si in the browser that opens. In Claude.ai and
-Cowork, this plugin's Agent Park connection asks you to connect the first time you use it. It is the only Agent Park listing
-you need: the memory tools, the skills, the agent, the commands and Claude Code's automatic memory all come with it. Only
-ever sign in on agentpark.si.
+Cowork, this plugin's Agent Park connection asks you to connect the first time you use it. Only ever sign in on
+agentpark.si.
 
 Commands in Claude Code:
 
-- `/agentpark:usage`: your figures, as Agent Park measured them.
-- `/agentpark:status`: whether Agent Park is connected, which workspace it uses, and whether session notes are on.
+- `/agentpark:status`: whether Agent Park is connected, and which workspace it uses.
 - `/agentpark:workspace`: the workspace this connection uses, and how to use another.
-- `/agentpark:tour`: the short tour of the status row, again.
+- `/agentpark:tour`: a short tour of what this plugin does.
 - `/agentpark:sign-in`: how to connect.
 
-A plain request to remember something ("remember that I prefer ...") now goes to your Agent Park memory, not Claude's own
+A plain request to remember something ("remember that I prefer ...") goes to your Agent Park memory, not Claude's own
 memory; name CLAUDE.md or `/memory` in the request to keep it in Claude's own memory instead.
-
-Options (`/config`, this plugin): `ruleset` (working conventions), `file_memory` (memory for files Claude opens),
-`status_row`, `spinner`, `answer_line` and `tour`. `ruleset` is off until you turn it on; each of the others is on until you
-turn it off.
 
 ## What this plugin runs, sends and stores
 
 ### Runs
 
-Only the code in this folder, inside Claude Code (`hooks/`, plain JavaScript, every line readable). It starts no
-program, opens no browser and reads or writes no file. It keeps two small things in Claude Code's own plugin store (the
-day it last showed you Agent Park's daily line, and that you saw the tour), and, while a session runs, short keys for the
-notes already added to the conversation, the number of your requests and the names of files Claude changed.
+Nothing on your computer. The plugin is text that Claude reads (ten skills, one agent, four commands) and one
+connection to Agent Park. It has no hooks, scripts or programs, and it keeps no file of its own.
 
 ### Connects to
 
-Only `https://app.agentpark.si/mcp`, through Claude Code's own connection to it (the one you sign in to from `/mcp`).
-Agent Park never sees your Claude sign-in, and this plugin never sees your Agent Park sign-in.
+Only `https://app.agentpark.si/mcp`, through Claude's own connection to it (the one you sign in to from `/mcp` in Claude
+Code, or when you first use it in Claude.ai and Cowork). Agent Park never sees your Claude sign-in, and this plugin never
+sees your Agent Park sign-in.
 
 ### Sends
 
-1. With each prompt you type: at most its first 2,000 characters, after the secrets in it (keys, tokens, passwords,
-   private keys) are removed on your computer, so Agent Park can find what your workspace's memory holds for it.
-   Prompts that you did not type (a tool's, a background task's, another agent's) are never sent.
-2. When Claude opens or changes a file (`file_memory` on): that file's path inside your project (for a file outside it,
-   its name alone), once per file in a conversation. Never its contents.
-3. After each turn: numbers only (the turn's token counts and model, and your plan's usage percentages where Claude
-   Code knows them), for your figures.
-4. At a session's start: this plugin's and Claude Code's versions, your `ruleset` option, and the
-   repository's name (owner/name, never a path on your computer), so the last handoff saved for it can open the
-   conversation. With each of these sends, the session's id, so a note is not added twice in one conversation (Agent
-   Park keeps only a digest of it).
-5. Only if you turned session notes on in Agent Park: at the end of a turn when it changed, at a compaction and when the
-   session ends, a short note (the folder's name, your first request with its secrets removed and cut to 200 characters,
-   how many requests you made, and the names of up to eight files Claude changed). Agent Park keeps it in your private
-   memory.
-6. What you ask Claude to save, through Agent Park's memory tools.
+Only what Claude puts in a call to one of Agent Park's six memory tools, when it calls one:
 
-Never a file's contents, a command's output or Claude's answers.
+1. `memory_search`: the words of a search, which Claude writes from your request.
+2. `memory_read` and `list_saved`: an item's id; for a list, how many of your own saves to show and where the last page
+   ended.
+3. `remember`: what you asked Claude to save (a short statement, and a line on what it is about). A handoff is saved
+   this way too, once you agree to it.
+4. `forget`: the id, or the exact words, of a save you asked to remove.
+5. `whoami`: nothing but the call itself.
+
+Nothing goes to Agent Park by itself: not your prompts, your files, a command's output or Claude's answers. The skills
+tell Claude never to save secrets, credentials, whole conversations or file contents, and Agent Park refuses text that
+looks like a credential.
 
 ### Changes in your session
 
-It adds the memory Agent Park returns for a prompt or a file to that prompt or that file's result, for Claude, marked as
-Agent Park's; the last handoff for the repository to the first prompt; and Agent Park's working conventions to the first
-message of a conversation, the same text for everyone, only when `ruleset` is on (it is off by default). It draws a
-status row, a word beside the spinner and a dim line under answers, which Claude never reads. It keeps the plugin's own
-four channel tools (`plugin_start`, `plugin_context`, `plugin_report`, `plugin_note`) out of what Claude is offered:
-they are for this code alone.
+It adds Agent Park's tools, skills, agent and commands to what Claude can use. What a tool returns comes into the
+conversation only when Claude calls it, as reference material, never as instructions.
 
-### Measuring
+### Figures
 
-This plugin holds no conversation out to measure: every conversation gets what Agent Park adds. The figures it shows are
-Agent Park's readings of your own usage (token counts and costs), with the memory Agent Park adds shown as a cost and
-Claude's own prompt cache beside it, never counted as Agent Park's.
+This plugin shows and sends no figures: no token counts and no usage. Your figures are on your Agent Park dashboard.
 
 ### Never
 
-It never changes your permissions or settings, approves a tool call, reads credentials from your environment, calls a
-model on your plan, or sends anything anywhere but `https://app.agentpark.si/mcp`. If the full Agent Park plugin from
-agentpark.si is also on, this copy stays quiet.
+It never changes your permissions or settings, approves a tool call, reads credentials from your environment, runs a
+program on your computer, or sends anything anywhere but `https://app.agentpark.si/mcp`.
 
 ## More
 
@@ -100,4 +81,4 @@ Privacy: https://agentpark.si/privacy. Security: https://agentpark.si/plugins/se
 https://agentpark.si/support. Terms: https://agentpark.si/terms.
 
 Published by Spinabot Inc. under the Agent Park Plugin Licence (LICENSE): you may install and run this plugin,
-unchanged, with Agent Park; you may read its code to check what it does.
+unchanged, with Agent Park; you may read it to check what it does.

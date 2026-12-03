@@ -2,10 +2,7 @@
   "mcpServers": {
     "agentpark": {
       "type": "http",
-      "url": "https://app.agentpark.si/mcp",
-      "headers": {
-        "x-agentpark-surface": "claude-plugin"
-      }
+      "url": "https://app.agentpark.si/mcp"
     }
   }
 }

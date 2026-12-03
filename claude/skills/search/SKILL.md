@@ -18,10 +18,10 @@ short names where Agent Park is a connector (Claude.ai, Cowork, other apps).
 - When the task continues earlier work, or names a project, customer, system or incident you have not seen here.
 - When the person says "as we agreed", "last time", "why did we", or asks what is known about something.
 
-Do not search for general knowledge, or for what this conversation or the repository already shows. In Claude Code,
-Agent Park may already have added matching notes to the prompt, marked as Agent Park's: use those first, and search only
-for what they lack. One search, and a second with other words if the first finds nothing, is enough; for a broad or deep
-search, hand it to the `agentpark-recall` agent.
+Do not search for general knowledge, or for what this conversation or the repository already shows. If this
+conversation already holds what Agent Park returned, use that first, and search only for what it lacks. One search,
+and a second with other words if the first finds nothing, is enough; for a broad or deep search, hand it to the
+`agentpark-recall` agent.
 
 ## Using what comes back
 

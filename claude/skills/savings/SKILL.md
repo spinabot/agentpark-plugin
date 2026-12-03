@@ -1,15 +1,15 @@
 ---
 name: savings
-description: The person's Agent Park figures: what it saves, whether memory pays for itself, how cost and tokens are counted.
+description: "The person's Agent Park figures: what it saves, whether memory pays for itself, how cost and tokens are counted."
 ---
 
 # Agent Park figures
 
 ## Where the figures are
 
-- In Claude Code: the status row above the prompt shows the figures line, and `/agentpark:usage` shows the full report
-  (the person runs it; it needs no model turn).
-- Everywhere: the Agent Park dashboard, on the Plugins page.
+- The Agent Park dashboard, on the Plugins page (agentpark.si).
+- This plugin shows and sends no figures of its own. In Claude Code, the figures line in a status row above the prompt
+  and the `/agentpark:usage` report come with Agent Park's Claude Code edition from agentpark.si.
 
 Give only figures Agent Park reported. Never estimate or invent a saving.
 
@@ -21,5 +21,5 @@ Give only figures Agent Park reported. Never estimate or invent a saving.
 - **Memory added** is shown as a cost: the notes and conventions Agent Park adds are tokens the model reads.
 - **The host's own prompt cache** is shown beside, never inside: Agent Park does not count it as its saving.
 
-The Claude Code plugin holds no conversation out to measure; a measured with-and-without figure comes from Agent Park's
-own measurement where it runs, and reads "measuring" until enough conversations are measured.
+This plugin holds no conversation out to measure and sends no token counts; a measured with-and-without figure comes from
+Agent Park's own measurement where it runs, and reads "measuring" until enough conversations are measured.
