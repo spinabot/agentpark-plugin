@@ -8,8 +8,8 @@ description: "The person's Agent Park figures: what it saves, whether memory pay
 ## Where the figures are
 
 - The Agent Park dashboard, on the Plugins page (agentpark.si).
-- This plugin shows and sends no figures of its own. In Claude Code, the figures line in a status row above the prompt
-  and the `/agentpark:usage` report come with Agent Park's Claude Code edition from agentpark.si.
+- This plugin shows and sends no figures of its own. In Claude Code, a status line with the person's figures and the
+  `/agentpark:usage` report come with Agent Park's Claude Code edition from agentpark.si.
 
 Give only figures Agent Park reported. Never estimate or invent a saving.
 

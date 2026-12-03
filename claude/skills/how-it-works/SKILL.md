@@ -20,9 +20,9 @@ Answer from this page; do not guess beyond it.
   https://agentpark.si/privacy.
 - **Remembering**: a plain request to remember something goes to the person's Agent Park memory, not Claude's own memory;
   naming CLAUDE.md or `/memory` in the request keeps it in Claude's own memory.
-- **Not in this plugin**: memory added by itself for each prompt and each file Claude opens, the last handoff opening a
-  conversation, Agent Park's working conventions, the status row with the person's figures and the line under answers
-  come with Agent Park's Claude Code edition from agentpark.si.
+- **Not in this plugin**: memory added by itself for each prompt the person types, Agent Park's working conventions,
+  and a status line with their figures and `/agentpark:usage` come with Agent Park's Claude Code edition from
+  agentpark.si.
 
 ## Turning things off
 

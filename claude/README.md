@@ -11,9 +11,8 @@ Agent Park.
 - **Claude decides when memory comes in**: this plugin adds nothing to a conversation by itself and runs no code on your
   computer. Memory comes in only when Claude calls one of Agent Park's tools, for your request or a skill.
 
-Not in this plugin: memory added by itself for each prompt you type and each file Claude opens, the last handoff
-opening a conversation in a repository, Agent Park's working conventions, a status row above the prompt with your
-figures, and a line under answers. Those come with Agent Park's Claude Code edition from agentpark.si.
+Not in this plugin: memory added by itself for each prompt you type, Agent Park's working conventions, and a status
+line with your figures and `/agentpark:usage`. Those come with Agent Park's Claude Code edition from agentpark.si.
 
 ## Connect it
 
