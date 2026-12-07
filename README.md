@@ -10,6 +10,7 @@ and holds no password or token of its own. You need an Agent Park account (https
 | ChatGPT and Codex | [openai/](openai/) | the Plugins directory in ChatGPT or Codex (search for Agent Park) |
 | Codex, from this repository | [codex/](codex/) | `codex plugin marketplace add spinabot/agentpark-plugin`, then `codex plugin add agentpark@agentpark-plugin` |
 | Cursor | [cursor/](cursor/) | [cursor/README.md](cursor/README.md) |
+| Grok Bot | [grok-bot/](grok-bot/) | [grok-bot/README.md](grok-bot/README.md): ask your Bot to add the connection, then to save the skill |
 | Kiro | [kiro/](kiro/) | Powers, Add Custom Power, Import power from a repository URL: `https://github.com/spinabot/agentpark-plugin/tree/main/kiro` |
 | VS Code and GitHub Copilot | [copilot/](copilot/) | `copilot plugin install spinabot/agentpark-plugin:copilot` |
 | Devin Desktop (formerly Windsurf) | [devin/](devin/) | `devin plugins install spinabot/agentpark-plugin#devin` |

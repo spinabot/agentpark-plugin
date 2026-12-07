@@ -12,6 +12,24 @@
       "name": "agentpark",
       "source": "cursor",
       "description": "Your Agent Park workspace memory: search, open, save and forget the notes you and your team keep."
+    },
+    {
+      "name": "agentpark-grok-bot",
+      "description": "Your Agent Park workspace memory in Grok Bot: one connection to search, open, save and forget the notes you and your team keep, and a skill that tells the Bot when to use them.",
+      "category": "memory",
+      "homepage": "https://agentpark.si",
+      "keywords": [
+        "agent park",
+        "memory",
+        "team memory",
+        "decisions",
+        "remember",
+        "recall"
+      ],
+      "domains": [
+        "agentpark.si"
+      ],
+      "source": "grok-bot"
     }
   ]
 }

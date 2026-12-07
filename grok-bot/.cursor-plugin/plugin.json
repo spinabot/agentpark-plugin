@@ -1,0 +1,27 @@
+{
+  "name": "agentpark-grok-bot",
+  "displayName": "Agent Park for Grok Bot",
+  "description": "Your Agent Park workspace memory in Grok Bot: one connection to search, open, save and forget the notes you and your team keep, and a skill that tells the Bot when to use them. Version 1.0.0.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Spinabot Inc",
+    "email": "support@spinabot.com"
+  },
+  "homepage": "https://agentpark.si",
+  "repository": "https://github.com/spinabot/agentpark-plugin",
+  "license": "MIT",
+  "keywords": [
+    "agent park",
+    "memory",
+    "team memory",
+    "decisions",
+    "remember",
+    "recall"
+  ],
+  "logo": "assets/logo.png",
+  "mcpServers": {
+    "agentpark": {
+      "url": "https://app.agentpark.si/mcp"
+    }
+  }
+}
