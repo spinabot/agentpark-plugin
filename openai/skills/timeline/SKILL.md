@@ -1,0 +1,18 @@
+---
+name: timeline
+description: When something was first discussed or decided, and how it changed, from the person's Agent Park memory.
+---
+
+# Timeline from Agent Park memory
+
+This plugin connects ChatGPT and Codex to Agent Park, through its memory tools.
+
+## How
+
+1. `memory_search` for the topic with two or three phrasings (its name, the system it concerns, the words a decision
+   about it would use). Open the matching items with `memory_read`.
+2. Date each item by what it says (dates in its text, a handoff's first line) and, for the person's own saves, by
+   `savedAt` from `list_saved`.
+3. Write the timeline oldest first: date, what was said or decided, the item's id. Mark where a later item changes an
+   earlier one.
+4. Say what memory cannot date, and never fill a gap with a guess.

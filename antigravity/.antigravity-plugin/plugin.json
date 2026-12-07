@@ -1,0 +1,28 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "agentpark",
+  "displayName": "Agent Park",
+  "version": "1.0.0",
+  "description": "Your Agent Park workspace memory: search, open, save and forget the notes you and your team keep.",
+  "logo": "assets/logo.png",
+  "suggestedPrompts": [
+    "What did my team decide about the release process?",
+    "Remember that I prefer answers with the command first.",
+    "Give me a standup from my Agent Park memory."
+  ],
+  "author": {
+    "name": "Spinabot Inc",
+    "url": "https://agentpark.si"
+  },
+  "homepage": "https://agentpark.si",
+  "repository": "https://github.com/spinabot/agentpark-plugin",
+  "license": "MIT",
+  "keywords": [
+    "agent park",
+    "memory",
+    "team memory",
+    "decisions",
+    "remember",
+    "recall"
+  ]
+}

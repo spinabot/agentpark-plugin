@@ -1,0 +1,21 @@
+{
+  "name": "agentpark",
+  "description": "Your Agent Park workspace memory: search, open, save and forget the notes you and your team keep.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Spinabot Inc",
+    "email": "support@spinabot.com"
+  },
+  "homepage": "https://agentpark.si",
+  "repository": "https://github.com/spinabot/agentpark-plugin",
+  "license": "MIT",
+  "keywords": [
+    "agent park",
+    "memory",
+    "team memory",
+    "decisions",
+    "remember",
+    "recall"
+  ],
+  "logo": "assets/logo.png"
+}

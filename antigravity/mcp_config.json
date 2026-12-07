@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "agentpark": {
+      "serverUrl": "https://app.agentpark.si/mcp"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "agentpark-plugin",
+  "owner": {
+    "name": "Spinabot Inc",
+    "email": "support@spinabot.com"
+  },
+  "metadata": {
+    "description": "Agent Park's plugin for Cursor."
+  },
+  "plugins": [
+    {
+      "name": "agentpark",
+      "source": "cursor",
+      "description": "Your Agent Park workspace memory: search, open, save and forget the notes you and your team keep."
+    }
+  ]
+}

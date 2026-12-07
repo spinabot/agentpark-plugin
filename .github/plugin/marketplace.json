@@ -1,0 +1,18 @@
+{
+  "name": "agentpark-plugin",
+  "owner": {
+    "name": "Spinabot Inc",
+    "email": "support@spinabot.com"
+  },
+  "metadata": {
+    "description": "Agent Park's plugin for GitHub Copilot."
+  },
+  "plugins": [
+    {
+      "name": "agentpark",
+      "source": "./copilot",
+      "description": "Your Agent Park workspace memory: search, open, save and forget the notes you and your team keep.",
+      "version": "1.0.0"
+    }
+  ]
+}

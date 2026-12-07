@@ -1,0 +1,20 @@
+{
+  "name": "agentpark-plugin",
+  "interface": {
+    "displayName": "Agent Park"
+  },
+  "plugins": [
+    {
+      "name": "agentpark",
+      "source": {
+        "source": "local",
+        "path": "./codex"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
