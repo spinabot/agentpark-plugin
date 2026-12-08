@@ -1,21 +1,29 @@
-MIT License
+Agent Park Plugin Licence
 
-Copyright (c) 2026 Spinabot Inc.
+Copyright (c) 2026 Spinabot Inc. All rights reserved.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+1. Licence. Spinabot Inc. ("Spinabot") grants you a non-exclusive, non-transferable, revocable licence to install
+and run unmodified copies of the Agent Park plugin (the "Software") only to use the Agent Park service, with an
+Agent Park account you may use, while that account is active.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+2. Where it comes from. You may obtain the Software only from Spinabot or from a directory or marketplace in which
+Spinabot itself has listed it. Only Spinabot, and those directories and marketplaces on Spinabot's behalf, may
+distribute it.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+3. What you may not do. You may not, and may not let anyone else: (a) copy the Software or any part of it, except
+as needed to install and run it under section 1; (b) modify, translate or adapt it, or make a work based on it,
+other than changing the settings it offers; (c) distribute, publish, sell, rent, lend or sublicense it, or any part
+of it; (d) use it, any part of it or its source code to build, offer or improve a product or service that competes
+with Agent Park, or that works with a service other than Agent Park; (e) remove or change this licence or any
+notice in the Software.
+
+4. Reading the source. You may read the source code to check what the Software does on your computer. That gives
+no other right.
+
+5. Names. This licence gives no right to the names or logos of Agent Park or Spinabot.
+
+6. End. This licence ends at once if you break it; you must then stop using the Software and delete every copy.
+
+7. No warranty. The Software is provided as is, without warranty of any kind; Spinabot is not liable for any
+damages arising from it, to the extent the law allows. The Agent Park terms of service apply
+(https://agentpark.si/terms).

@@ -1,5 +1,5 @@
 {
-  "name": "agentpark-plugin",
+  "name": "agentpark",
   "interface": {
     "displayName": "Agent Park"
   },

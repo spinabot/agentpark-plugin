@@ -1,11 +1,11 @@
 ---
-name: agentpark-remember
+name: remember
 description: Use when the person asks to save, keep or remember something in their Agent Park memory for later sessions, other apps or their team ("remember this in Agent Park", "save this to my Agent Park memory"). Not for notes in AGENTS.md or in files of the repository, and never on your own initiative.
 ---
 
 # Save to Agent Park memory
 
-This package connects your AI app to Agent Park, through its memory tools.
+This plugin connects ChatGPT and Codex to Agent Park, through its memory tools.
 
 - `remember`: `text`, one short, self-contained statement in the person's words; `about`, one line on what it is about
   (optional).

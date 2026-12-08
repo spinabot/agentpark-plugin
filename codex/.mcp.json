@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "agentpark": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["./runtime/agentpark-launch.mjs", "--client", "codex", "mcp"],
+      "cwd": "."
+    }
+  }
+}

@@ -1,11 +1,11 @@
 ---
-name: agentpark-digest
+name: digest
 description: A weekly or two-week digest of what was saved or decided in the person's Agent Park memory.
 ---
 
 # Digest of Agent Park memory
 
-This package connects your AI app to Agent Park, through its memory tools.
+This plugin connects ChatGPT and Codex to Agent Park, through its memory tools.
 
 ## How
 

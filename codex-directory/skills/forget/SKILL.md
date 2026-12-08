@@ -1,11 +1,11 @@
 ---
-name: agentpark-forget
+name: forget
 description: Delete or remove what the person saved to their Agent Park memory ("remove what I saved about X"). Not for "never mind" or "forget it" in conversation, or for files or commits.
 ---
 
 # Forget something in Agent Park memory
 
-This package connects your AI app to Agent Park, through its memory tools.
+This plugin connects ChatGPT and Codex to Agent Park, through its memory tools.
 
 - `list_saved`: the person's own saves, newest first, with their ids (`limit`, `cursor` for the next page).
 - `forget`: by `id` (or `ids`, up to 20), exactly as the list or a search gave them; or by `text`, the save's exact words.

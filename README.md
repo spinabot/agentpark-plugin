@@ -1,14 +1,17 @@
 # Agent Park plugins
 
 The official Agent Park plugins: your Agent Park workspace's memory in the AI apps you use. Each folder is one app's
-package. Every package connects to one address only, `https://app.agentpark.si/mcp`, through the app's own connection,
-and holds no password or token of its own. You need an Agent Park account (https://agentpark.si).
+package. Every package but one connects to one address only, `https://app.agentpark.si/mcp`, through the app's own
+connection, and holds no password or token of its own. The exception is `codex/`, Agent Park's Codex plugin with its hooks:
+it signs in to `https://app.agentpark.si` with its own Agent Park sign-in, as its README says. You need an Agent Park account
+(https://agentpark.si).
 
 | App | Package | Install |
 |---|---|---|
 | Claude Code, Claude.ai and Cowork | [claude/](claude/) | Claude's plugin directory (search for Agent Park), or `/plugin` in Claude Code |
 | ChatGPT and Codex | [openai/](openai/) | the Plugins directory in ChatGPT or Codex (search for Agent Park) |
-| Codex, from this repository | [codex/](codex/) | `codex plugin marketplace add spinabot/agentpark-plugin`, then `codex plugin add agentpark@agentpark-plugin` |
+| Codex, with hooks | [codex/](codex/) | `codex plugin marketplace add spinabot/agentpark-plugin`, then `codex plugin add agentpark@agentpark`, then trust its hooks in Codex |
+| ChatGPT and Codex, next directory version | [codex-directory/](codex-directory/) | the next version for the Plugins directory (ChatGPT and Codex), not yet listed; the version listed today is [openai/](openai/) |
 | Cursor | [cursor/](cursor/) | [cursor/README.md](cursor/README.md) |
 | Grok Bot | [grok-bot/](grok-bot/) | [grok-bot/README.md](grok-bot/README.md): ask your Bot to add the connection, then to save the skill |
 | Kiro | [kiro/](kiro/) | Powers, Add Custom Power, Import power from a repository URL: `https://github.com/spinabot/agentpark-plugin/tree/main/kiro` |
@@ -31,15 +34,19 @@ and holds no password or token of its own. You need an Agent Park account (https
 - **OpenClaw**: `openclaw mcp set agentpark '{"url":"https://app.agentpark.si/mcp","transport":"streamable-http","auth":"oauth"}'`,
   then `openclaw mcp login agentpark`.
 
+Added this repository to Codex before, as `agentpark@agentpark-plugin`? Remove that copy first with
+`codex plugin remove agentpark@agentpark-plugin` and `codex plugin marketplace remove agentpark-plugin`, then install as the
+table says: the Codex marketplace here is now named `agentpark`.
+
 Each app asks you to sign in on agentpark.si the first time it uses Agent Park. Only ever sign in on agentpark.si. What
 each package runs, sends and stores is written out in its own README.
 
 ## Licence
 
-`claude/` and `openai/` are under the Agent Park Plugin Licence in [LICENSE](LICENSE): you may install and use them,
-unchanged, with Agent Park, and nothing else. The other folders hold settings and instructions only and are MIT, as the
-LICENSE in each of them says; the MIT licence gives no right to the Agent Park or Spinabot names or logos. Changes here
-come only from Agent Park's own releases.
+`claude/`, `codex/`, `openai/` and `codex-directory/` are under the Agent Park Plugin Licence in [LICENSE](LICENSE): you
+may install and use them, unchanged, with Agent Park, and nothing else. The other folders hold settings and instructions
+only and are MIT, as the LICENSE in each of them says; the MIT licence gives no right to the Agent Park or Spinabot names
+or logos. Changes here come only from Agent Park's own releases.
 
 The Agent Park name and logo are trademarks of Spinabot Inc and are not licensed under MIT.
 

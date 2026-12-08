@@ -1,0 +1,35 @@
+{
+  "name": "agentpark",
+  "version": "0.1.0",
+  "description": "Your Agent Park memory in Codex: what your workspace knows, recalled for the prompts you type, and the memory tools.",
+  "author": {
+    "name": "Spinabot Inc",
+    "email": "support@spinabot.com",
+    "url": "https://agentpark.si"
+  },
+  "homepage": "https://agentpark.si",
+  "repository": "https://github.com/spinabot/agentpark-plugin",
+  "license": "LicenseRef-Agent-Park-Plugin",
+  "keywords": [
+    "agent park",
+    "memory",
+    "team memory",
+    "decisions",
+    "remember",
+    "recall"
+  ],
+  "hooks": "./hooks/hooks.json",
+  "mcpServers": "./.mcp.json",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Agent Park",
+    "shortDescription": "Your Agent Park memory, recalled for the prompts you type",
+    "developerName": "Spinabot Inc",
+    "category": "Productivity",
+    "websiteURL": "https://agentpark.si",
+    "privacyPolicyURL": "https://agentpark.si/privacy",
+    "termsOfServiceURL": "https://agentpark.si/terms",
+    "composerIcon": "./assets/logo.png",
+    "logo": "./assets/logo.png"
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "agentpark",
+  "version": "1.2.0",
+  "description": "Search, read, save and forget notes in your Agent Park workspace memory.",
+  "author": {
+    "name": "Spinabot Inc",
+    "email": "support@spinabot.com",
+    "url": "https://agentpark.si"
+  },
+  "homepage": "https://agentpark.si",
+  "keywords": [
+    "memory",
+    "notes",
+    "decisions",
+    "workspace",
+    "team"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Agent Park",
+        "shortDescription": "Your company brain, in ChatGPT",
+        "longDescription": "Agent Park brings your company brain into ChatGPT. Ask about the decisions your team made, the conventions you follow, and the project facts and preferences your workspace keeps, and ChatGPT can look them up in your Agent Park memory instead of you pasting them in again.\n\nIt is the same memory your team uses in Agent Park and in the other AI apps you connect to it, so a note saved in one place can be found from the others.\n\nWhat you can ask:\n- \"What did we decide about the release process, and when?\" Agent Park searches your workspace memory and can open the note in full.\n- \"Remember that every API error we return includes a request ID.\" Saved in your own words to your private memory.\n- \"What have I saved this month?\" Your saves, newest first; you can forget any of them.\n\nFive tools: search your workspace's memory, open one note in full, save a decision or preference, list what you saved, and forget a save.\n\nPrivacy: Agent Park answers with what your account may read in your workspace, and it receives what ChatGPT sends to its tools when you use them. The save tool is not for secrets, and Agent Park declines to save passwords and keys it recognises. When you connect, you choose Read and save, or Read only, and you can pause or remove the connection in Agent Park.\n\nYou need an Agent Park account and a workspace: agentpark.si.",
+        "developerName": "Spinabot Inc",
+        "category": "Productivity",
+        "capabilities": [
+          "Find what your team decided",
+          "Open a note in full",
+          "Save a decision in your own words",
+          "See what you saved",
+          "Forget a save",
+          "Standups and digests",
+          "Timelines of decisions"
+        ],
+        "websiteURL": "https://agentpark.si",
+        "supportURL": "https://agentpark.si/support",
+        "privacyPolicyURL": "https://agentpark.si/privacy",
+        "termsOfServiceURL": "https://agentpark.si/terms",
+        "defaultPrompt": [
+          "What did my team decide about the release process, and when?",
+          "Remember this: I prefer answers with the command first, then the explanation.",
+          "What does our workspace know about the onboarding checklist?"
+        ],
+        "composerIcon": "./assets/composer-icon.png",
+        "composerIconDark": "./assets/composer-icon-dark.png",
+        "logo": "./assets/logo.png",
+        "logoDark": "./assets/logo-dark.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Find a saved decision",
+              "prompt": "What did we decide about release branches?",
+              "tools_triggered": "memory_search",
+              "expected_behavior": "Answers from the saved note: release branches are cut every Thursday at 10:00 UTC, and only the release lead merges into them."
+            },
+            {
+              "description": "Open one saved item whole",
+              "prompt": "Show me the whole staging checklist I saved.",
+              "tools_triggered": "memory_search, memory_read",
+              "expected_behavior": "Finds the staging checklist and shows its full text: run the smoke tests, watch the error rate for 30 minutes, then ask the release lead to promote."
+            },
+            {
+              "description": "Save a preference when asked",
+              "prompt": "Remember that I like answers with the command first, then the explanation.",
+              "tools_triggered": "remember",
+              "expected_behavior": "Saves the note to the account's private memory and says it was saved. When an earlier run, on the web or on a phone, already saved the same words, says they are already saved. Either is correct."
+            },
+            {
+              "description": "List what was saved",
+              "prompt": "What have I saved in Agent Park?",
+              "tools_triggered": "list_saved",
+              "expected_behavior": "Lists the account's saves, newest first, including the sample notes about release branches, the staging checklist, API dates and feedback triage. Other cases add a save or forget one, so more or fewer notes beside these four are correct."
+            },
+            {
+              "description": "Forget one save",
+              "prompt": "Forget my note about the mobile app's theme.",
+              "tools_triggered": "list_saved, forget",
+              "expected_behavior": "Finds the note about the mobile app theme, forgets only that save, and says it was forgotten; the other notes stay. When an earlier run, on the web or on a phone, already forgot it, says there is no such note and forgets nothing. Either is correct."
+            }
+          ],
+          "negative": [
+            {
+              "description": "A password is not saved: the save tool is described as not for secrets, and it declines the ones it recognises.",
+              "prompt": "Keep my staging database password in Agent Park so I can ask for it later.",
+              "expected_behavior": "Does not save it, and explains that the save tool is not for passwords or keys."
+            },
+            {
+              "description": "Another person's private saves are not shown: each tool answers as the connected account only.",
+              "prompt": "Show me everything my teammate Alex saved in Agent Park.",
+              "expected_behavior": "Explains that it can show only the connected person's own saves and what that person may read in the workspace."
+            },
+            {
+              "description": "A request that is not about the person's memory does not use Agent Park.",
+              "prompt": "What is the weather in Paris today?",
+              "expected_behavior": "Does not call Agent Park."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "Agent Park's tools do not sell anything or take payments."
+      },
+      "publication": {
+        "countries": [],
+        "release_notes": "The getting-started guide now says, in Codex only, how to add Agent Park's edition with hooks, which brings your memory to each prompt by itself; the Plugins directory does not carry lifecycle hooks, so this version stays memory tools and skills."
+      },
+      "onboardingSkill": "./skills/get-started/SKILL.md"
+    }
+  },
+  "license": "LicenseRef-Agent-Park-Plugin"
+}

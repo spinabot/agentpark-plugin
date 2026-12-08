@@ -1,11 +1,11 @@
 ---
-name: agentpark-search
+name: search
 description: Search the person's Agent Park memory for earlier decisions, conventions, project or customer facts and preferences not in this conversation.
 ---
 
 # Search Agent Park memory
 
-This package connects your AI app to Agent Park, through its memory tools.
+This plugin connects ChatGPT and Codex to Agent Park, through its memory tools.
 
 - `memory_search`: `query` in plain words, written the way the fact would be written (names, paths, identifiers, error
   text); `limit` is optional (8 by default, at most 20).

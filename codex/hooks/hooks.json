@@ -1,0 +1,62 @@
+{
+  "description": "Agent Park memory: a check as a session starts or compacts, recall for prompts, read-only memory tools let through, and as a turn ends your opt-in notes, work record and a check for a missed edit.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "^startup$",
+        "hooks": [
+          { "type": "command", "command": "node \"${PLUGIN_ROOT}/runtime/agentpark-launch.mjs\" --client codex hook session-gate", "commandWindows": "node \"${PLUGIN_ROOT}\\runtime\\agentpark-launch.mjs\" --client codex hook session-gate", "timeout": 5 }
+        ]
+      },
+      {
+        "matcher": "^(?:clear|compact)$",
+        "hooks": [
+          { "type": "command", "command": "node \"${PLUGIN_ROOT}/runtime/agentpark-launch.mjs\" --client codex hook session-gate", "commandWindows": "node \"${PLUGIN_ROOT}\\runtime\\agentpark-launch.mjs\" --client codex hook session-gate", "timeout": 5 }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          { "type": "command", "command": "node \"${PLUGIN_ROOT}/runtime/agentpark-launch.mjs\" --client codex hook user-prompt-submit", "commandWindows": "node \"${PLUGIN_ROOT}\\runtime\\agentpark-launch.mjs\" --client codex hook user-prompt-submit", "timeout": 5 }
+        ]
+      }
+    ],
+    "SubagentStart": [
+      {
+        "hooks": [
+          { "type": "command", "command": "node \"${PLUGIN_ROOT}/runtime/agentpark-launch.mjs\" --client codex hook subagent-start", "commandWindows": "node \"${PLUGIN_ROOT}\\runtime\\agentpark-launch.mjs\" --client codex hook subagent-start", "timeout": 5 }
+        ]
+      }
+    ],
+    "PermissionRequest": [
+      {
+        "matcher": "^mcp__agentpark__(?:search|read|list_saved|status)$",
+        "hooks": [
+          { "type": "command", "command": "node \"${PLUGIN_ROOT}/runtime/agentpark-launch.mjs\" --client codex hook permission-request", "commandWindows": "node \"${PLUGIN_ROOT}\\runtime\\agentpark-launch.mjs\" --client codex hook permission-request", "timeout": 5 }
+        ]
+      }
+    ],
+    "PostModelRequest": [
+      {
+        "hooks": [
+          { "type": "command", "command": "node \"${PLUGIN_ROOT}/runtime/agentpark-launch.mjs\" --client codex hook post-model-request", "commandWindows": "node \"${PLUGIN_ROOT}\\runtime\\agentpark-launch.mjs\" --client codex hook post-model-request", "timeout": 5, "async": true }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          { "type": "command", "command": "node \"${PLUGIN_ROOT}/runtime/agentpark-launch.mjs\" --client codex hook stop", "commandWindows": "node \"${PLUGIN_ROOT}\\runtime\\agentpark-launch.mjs\" --client codex hook stop", "timeout": 20 }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          { "type": "command", "command": "node \"${PLUGIN_ROOT}/runtime/agentpark-launch.mjs\" --client codex hook session-end", "commandWindows": "node \"${PLUGIN_ROOT}\\runtime\\agentpark-launch.mjs\" --client codex hook session-end", "timeout": 1 }
+        ]
+      }
+    ]
+  }
+}

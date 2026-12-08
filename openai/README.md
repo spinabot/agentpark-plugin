@@ -10,8 +10,10 @@ when you start. It is the package listed in the Plugins directory that ChatGPT a
 You need an Agent Park account (https://agentpark.si).
 
 - **ChatGPT or the Codex app**: open Plugins, search for Agent Park, choose Install, and connect when asked.
-- **Codex command line, from this repository**: see [../codex/](../codex/), the same memory tools and skills packaged for
-  a repository install.
+- **Codex, with hooks**: see [../codex/](../codex/), Agent Park's Codex plugin with its hooks (your memory brought to each
+  prompt by itself), installed from this repository. The directory does not take lifecycle hooks.
+
+The next version for the directory is in [../codex-directory/](../codex-directory/), until the directory's review lists it.
 
 ## Sign in
 

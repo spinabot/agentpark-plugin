@@ -1,11 +1,11 @@
 ---
-name: agentpark-standup
+name: standup
 description: A standup or end-of-day summary of what the person did, from their Agent Park memory.
 ---
 
 # Standup from Agent Park memory
 
-This package connects your AI app to Agent Park, through its memory tools.
+This plugin connects ChatGPT and Codex to Agent Park, through its memory tools.
 
 ## How
 

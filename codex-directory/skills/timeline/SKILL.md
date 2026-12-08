@@ -1,11 +1,11 @@
 ---
-name: agentpark-timeline
+name: timeline
 description: When something was first discussed or decided, and how it changed, from the person's Agent Park memory.
 ---
 
 # Timeline from Agent Park memory
 
-This package connects your AI app to Agent Park, through its memory tools.
+This plugin connects ChatGPT and Codex to Agent Park, through its memory tools.
 
 ## How
 
