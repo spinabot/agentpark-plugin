@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "agentpark",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Search, read, save and forget notes in your Agent Park workspace memory.",
   "author": {
     "name": "Spinabot Inc",
@@ -104,7 +104,7 @@
       },
       "publication": {
         "countries": [],
-        "release_notes": "Adds skills: search your memory well, save and forget on request, a standup, a weekly digest and the timeline of a decision from your Agent Park memory, which workspace you are using, and a short guide when you start."
+        "release_notes": "The getting-started guide now says, in Codex only, how to add Agent Park's edition with hooks, which brings your memory to each prompt by itself; the Plugins directory does not carry lifecycle hooks, so this version stays memory tools and skills."
       },
       "onboardingSkill": "./skills/get-started/SKILL.md"
     }

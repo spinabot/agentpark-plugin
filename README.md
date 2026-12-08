@@ -9,9 +9,9 @@ it signs in to `https://app.agentpark.si` with its own Agent Park sign-in, as it
 | App | Package | Install |
 |---|---|---|
 | Claude Code, Claude.ai and Cowork | [claude/](claude/) | Claude's plugin directory (search for Agent Park), or `/plugin` in Claude Code |
-| ChatGPT and Codex | [openai/](openai/) | the Plugins directory in ChatGPT or Codex (search for Agent Park) |
-| Codex, with hooks | [codex/](codex/) | `codex plugin marketplace add spinabot/agentpark-plugin`, then `codex plugin add agentpark@agentpark`, then trust its hooks in Codex |
-| ChatGPT and Codex, next directory version | [codex-directory/](codex-directory/) | the next version for the Plugins directory (ChatGPT and Codex), not yet listed; the version listed today is [openai/](openai/) |
+| ChatGPT and Codex | [openai/](openai/) | version 1.2.0, listed in the Plugins directory in ChatGPT or Codex (search for Agent Park) |
+| Codex, and ChatGPT's Work mode in the desktop app, with hooks | [codex/](codex/) | `codex plugin marketplace add spinabot/agentpark-plugin`, then `codex plugin add agentpark@agentpark` (or, in the desktop app, add `spinabot/agentpark-plugin` as a plugin marketplace), then trust its hooks; needs Node.js 20.3 or later |
+| ChatGPT and Codex, next directory version | [codex-directory/](codex-directory/) | version 1.2.1, the next version for the Plugins directory (ChatGPT and Codex), for the directory's review; the version listed today is 1.2.0, in [openai/](openai/) |
 | Cursor | [cursor/](cursor/) | [cursor/README.md](cursor/README.md) |
 | Grok Bot | [grok-bot/](grok-bot/) | [grok-bot/README.md](grok-bot/README.md): ask your Bot to add the connection, then to save the skill |
 | Kiro | [kiro/](kiro/) | Powers, Add Custom Power, Import power from a repository URL: `https://github.com/spinabot/agentpark-plugin/tree/main/kiro` |

@@ -4,18 +4,20 @@ Agent Park keeps your workspace's memory: the decisions, conventions, project fa
 choose to keep. This folder is the next version of the package listed in the Plugins directory that ChatGPT and Codex
 share: Agent Park's memory tools (search, open, save, list and forget) and eight skills, including a standup, a weekly
 digest, the timeline of a decision and a short guide when you start. It is exactly what goes to the Plugins directory, as
-a ZIP; until the directory's review lists it, the version listed is the one in [../openai/](../openai/).
+a ZIP. This folder is version 1.2.1, the next version, for the directory's review; the version listed today is 1.2.0, in
+[../openai/](../openai/).
 
-What is new in it: in Codex, the getting-started guide says how to add Agent Park's edition with hooks
-([../codex/](../codex/)), which brings your memory to each prompt by itself. The Plugins directory does not take lifecycle
-hooks, so this version stays memory tools and skills.
+What is new in it: wherever the assistant's commands run on your own computer (Codex, and ChatGPT's Work mode in the
+desktop app), the getting-started guide says how to add Agent Park's edition with hooks ([../codex/](../codex/)), which
+brings your memory to each prompt by itself; never on chatgpt.com or in the mobile app. The Plugins directory does not take
+lifecycle hooks, so this version stays memory tools and skills.
 
 ## Install
 
 You need an Agent Park account (https://agentpark.si).
 
 - **ChatGPT or the Codex app**: open Plugins, search for Agent Park, choose Install, and connect when asked.
-- **Codex, with hooks**: see [../codex/](../codex/).
+- **Codex, or ChatGPT's Work mode in the desktop app, with hooks** (needs Node.js 20.3 or later): see [../codex/](../codex/).
 
 ## Sign in
 

@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "agentpark",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Search, read, save and forget notes in your Agent Park workspace memory.",
   "author": {
     "name": "Spinabot Inc",
@@ -104,7 +104,7 @@
       },
       "publication": {
         "countries": [],
-        "release_notes": "The getting-started guide now says, in Codex only, how to add Agent Park's edition with hooks, which brings your memory to each prompt by itself; the Plugins directory does not carry lifecycle hooks, so this version stays memory tools and skills."
+        "release_notes": "The getting-started guide now says, wherever the assistant's commands run on your own computer (Codex, and ChatGPT's Work mode in the desktop app), how to add Agent Park's edition with hooks, which brings your memory to each prompt by itself; never on chatgpt.com or in the mobile app. The Plugins directory does not carry lifecycle hooks, so this version stays memory tools and skills."
       },
       "onboardingSkill": "./skills/get-started/SKILL.md"
     }
