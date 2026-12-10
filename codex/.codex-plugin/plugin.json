@@ -1,6 +1,6 @@
 {
   "name": "agentpark",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Your Agent Park memory in Codex: what your workspace knows, recalled for the prompts you type, and the memory tools.",
   "author": {
     "name": "Spinabot Inc",

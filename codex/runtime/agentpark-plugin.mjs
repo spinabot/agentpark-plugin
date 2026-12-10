@@ -3,7 +3,7 @@
 //
 // Codex starts Agent Park's hooks and its memory server through runtime/agentpark-launch.mjs, which runs the newest complete copy
 // of Agent Park's runtime on this computer: one staged in ~/.agentpark/runtime/<version>/, or this file. This folder states version
-// 0.1.0, below every runtime, so this file runs only while no runtime is staged here. Its one job is to put the runtime there, the
+// 0.1.1, below every runtime, so this file runs only while no runtime is staged here. Its one job is to put the runtime there, the
 // way Agent Park's own connect line does:
 //
 //   1. It starts the setup in the background, and says so in one line, only in a chat a person types in: at the chat's start, at
@@ -32,7 +32,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 /** This folder's version: below every runtime, so the launcher prefers any staged runtime to this file. */
-export const VERSION = "0.1.0";
+export const VERSION = "0.1.1";
 export const DEFAULT_SERVER = "https://app.agentpark.si";
 /** A setup this old is over, whatever its process says (the sign-in's code lasts ten minutes). */
 export const SETUP_LASTS_MS = 15 * 60_000;
@@ -61,6 +61,24 @@ export function places(env = process.env) {
 
 const SERVER = serverOrigin(process.env.AGENTPARK_SERVER) ?? DEFAULT_SERVER;
 const PLACES = places();
+
+/**
+ * Whether a browser can open on this computer for the sign-in, by the connector's own signals: not over SSH, not in a container
+ * (Docker, Kubernetes, Codespaces, a dev container), and on Linux only in a desktop session (a display, or WSL, which opens the
+ * Windows browser). A cloud task runs in such a container or a Linux session with no display.
+ */
+export function browserCanOpen(env = process.env, platform = process.platform) {
+  const set = name => typeof env[name] === "string" && env[name].trim() !== "";
+  if (set("SSH_CONNECTION") || set("SSH_TTY") || set("SSH_CLIENT")) return false;
+  if (set("container") || set("KUBERNETES_SERVICE_HOST") || env.CODESPACES === "true" || env.REMOTE_CONTAINERS === "true") return false;
+  if (platform === "linux") return set("DISPLAY") || set("WAYLAND_DISPLAY") || set("WSL_DISTRO_NAME") || set("WSL_INTEROP");
+  return true;
+}
+
+/** Whether this computer already keeps a Codex sign-in for Agent Park (the setup then only stages the runtime). */
+export function signedInHere(where = PLACES) {
+  return fs.existsSync(path.join(where.home, "codex-credentials.json"));
+}
 
 /** Agent Park's connect line, as the person runs it in their own terminal. */
 export function connectLine(args, platform = process.platform, server = SERVER) {
@@ -250,8 +268,22 @@ export function personsChat(input, readFirstLine = firstLine) {
 
 // ---- the words ----
 
+/** Where no browser can open: the install line on a line of its own (copied whole), and what it shows. */
+const terminalStep = line => `Run this in a terminal on this computer:\n${line}\n`
+  + "It shows an address and a code to approve from any device (sign in only on agentpark.si)";
+
 export const WORDS = Object.freeze({
   started: "Agent Park is setting up its memory for Codex on this computer: approve it in the browser window that opens (sign in only on agentpark.si). Your memory joins from your next prompt.",
+  startedSignedIn: "Agent Park is setting up its memory for Codex on this computer, which is signed in already. Your memory joins from your next prompt.",
+  noBrowser: line => "Agent Park needs this computer approved, and no browser can open here (an SSH, container or cloud session). "
+    + `${terminalStep(line)}; your memory joins from the next chat after that.`,
+  // A kept sign-in may have been revoked since; only the setup's renewal finds out, and then it needs an approval.
+  startedSignedInNoBrowser: line => "Agent Park is setting up its memory for Codex on this computer, which is signed in already. Your memory joins from "
+    + `your next prompt. If it has not joined by then, this computer needs approving again, and no browser can open here. ${terminalStep(line)}.`,
+  runningNoBrowser: line => "Agent Park is still setting up on this computer. If your memory has not joined by your next chat, this computer needs "
+    + `approving again, and no browser can open here. ${terminalStep(line)}.`,
+  statusNoBrowser: line => "Agent Park's memory is not set up on this computer yet, and no browser can open here to approve it. "
+    + `${terminalStep(line)}; its memory tools arrive in your next new chat after that.`,
   running: "Agent Park is still setting up: approve this computer in the browser window it opened (sign in only on agentpark.si).",
   rested: line => `Agent Park's memory is not set up on this computer yet. Ask Codex to sign in to Agent Park ($agentpark:sign-in), or run in a terminal: ${line}`,
   askedStarted: "Agent Park's sign-in is opening in your browser: approve this computer there (sign in only on agentpark.si). Your memory joins from the next prompt.",
@@ -271,7 +303,9 @@ export const STATUS_TOOL = Object.freeze({
 });
 
 function statusText() {
-  return setupRunning(readState()) ? WORDS.statusRunning : WORDS.status(connectLine("--client codex"));
+  const line = connectLine("--client codex");
+  if (!browserCanOpen()) return setupRunning(readState()) ? WORDS.runningNoBrowser(line) : WORDS.statusNoBrowser(line);
+  return setupRunning(readState()) ? WORDS.statusRunning : WORDS.status(line);
 }
 
 // ---- what Codex runs ----
@@ -314,10 +348,15 @@ async function hook(verb) {
   const input = await readInput();
   if (verb === "session-gate" && typeof input.source === "string" && input.source !== "startup") return answer(null);
   if (!personsChat(input)) return answer(null);
+  // No browser can open here and no sign-in is kept: a sign-in started now could not be approved, so the person is told the one step.
+  const signedIn = signedInHere();
+  const canOpen = browserCanOpen();
+  const line = connectLine("--client codex");
+  if (!signedIn && !canOpen) return answer(verb === "session-gate" ? WORDS.noBrowser(line) : null);
   let done;
-  try { done = startSetup("itself", verb === "user-prompt-submit" ? "prompt" : "start"); } catch { return answer(verb === "session-gate" ? WORDS.rested(connectLine("--client codex")) : null); }
-  if (done === "started") return answer(WORDS.started);
-  if (done === "running") return answer(verb === "session-gate" ? WORDS.running : null);
+  try { done = startSetup("itself", verb === "user-prompt-submit" ? "prompt" : "start"); } catch { return answer(verb === "session-gate" ? WORDS.rested(line) : null); }
+  if (done === "started") return answer(!signedIn ? WORDS.started : canOpen ? WORDS.startedSignedIn : WORDS.startedSignedInNoBrowser(line));
+  if (done === "running") return answer(verb === "session-gate" ? (canOpen ? WORDS.running : WORDS.runningNoBrowser(line)) : null);
   return answer(verb === "session-gate" ? WORDS.rested(connectLine("--client codex")) : null);
 }
 
@@ -327,8 +366,12 @@ async function main(argv) {
   if (argv.includes("mcp")) return serveMemory();
   if (argv.includes("setup")) return setup();
   if (argv.includes("sign-in")) {
+    const line = connectLine("--client codex");
+    const canOpen = browserCanOpen();
+    if (!signedInHere() && !canOpen) return console.log(WORDS.noBrowser(line));
     let done;
-    try { done = startSetup("asked"); } catch { return console.log(WORDS.status(connectLine("--client codex"))); }
+    try { done = startSetup("asked"); } catch { return console.log(canOpen ? WORDS.status(line) : WORDS.statusNoBrowser(line)); }
+    if (!canOpen) return console.log(done === "running" ? WORDS.runningNoBrowser(line) : WORDS.startedSignedInNoBrowser(line));
     return console.log(done === "running" ? WORDS.askedRunning : WORDS.askedStarted);
   }
   if (argv.includes("status")) return console.log(statusText());

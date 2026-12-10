@@ -28,13 +28,17 @@ You need Codex 0.156.1 or later, Node.js 20.3 or later on this computer, and an 
 3. Your browser then opens on agentpark.si so you can approve this computer. Only ever sign in on agentpark.si. Once you
    approve it, your memory joins from your next prompt. If you do not approve it then, the setup tries again only at the
    start of a later chat (six hours on at the soonest), never in the middle of work; `$agentpark:sign-in` starts it at once.
+   Where no browser can open (over SSH, in a container or a cloud session), Agent Park promises no browser window: it says
+   the one step instead, to run its install line in a terminal there, which shows an address and a code to approve from any
+   device.
 
 Codex runs hooks by default from version 0.124: nothing needs turning on, unless you turned hooks off yourself with
 `[features] hooks = false` in Codex's `config.toml`.
 
 Updates: Codex updates this folder from this repository by itself, and Agent Park's runtime updates beside it in
 `~/.agentpark/runtime/`, so the folder whose hooks you trusted stays the same and Codex keeps your trust. When Agent Park
-changes this folder itself (its hooks or its launcher), Codex asks you to trust its hooks once more.
+changes any file in this folder (its hooks, its launcher or its first-start step), Codex asks you to trust its hooks once
+more.
 
 Agent Park's install line, `curl -fsSL https://app.agentpark.si/connect.sh | sh -s -- --client codex` (on Windows,
 `$env:AGENTPARK_CONNECT_ARGS = "--client codex"; irm https://app.agentpark.si/connect.ps1 | iex`), gives the same plugin
