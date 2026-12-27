@@ -1,8 +1,8 @@
 {
   "name": "agentpark-grok-bot",
   "displayName": "Agent Park for Grok Bot",
-  "description": "Your Agent Park workspace memory in Grok Bot: one connection to search, open, save and forget the notes you and your team keep, and a skill that tells the Bot when to use them. Version 1.0.0.",
-  "version": "1.0.0",
+  "description": "Your Agent Park workspace memory in Grok Bot: one connection to search, open, save and forget the notes you and your team keep, and a skill that tells the Bot when to use them. Version 1.0.1.",
+  "version": "1.0.1",
   "author": {
     "name": "Spinabot Inc",
     "email": "support@spinabot.com"

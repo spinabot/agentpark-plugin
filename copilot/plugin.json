@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "agentpark",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Your Agent Park workspace memory: search, open, save and forget the notes you and your team keep.",
   "author": {
     "name": "Spinabot Inc",

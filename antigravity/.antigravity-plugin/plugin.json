@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "agentpark",
   "displayName": "Agent Park",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Your Agent Park workspace memory: search, open, save and forget the notes you and your team keep.",
   "logo": "assets/logo.png",
   "suggestedPrompts": [

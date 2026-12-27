@@ -13,8 +13,10 @@ team choose to keep, the same memory in every app they connect to Agent Park.
    they should only ever sign in on agentpark.si.
 2. Say in three short lines what they can ask for: what their memory holds about something; to remember or forget
    something; a standup, a weekly digest or the timeline of a decision.
-3. Say what it reads and keeps: only what each request needs (the words of a search, an item's id, the text they ask to
-   save); never the rest of the conversation or their files. Their saves stay private to them until they forget them.
+3. Say what it reads and keeps: only what each request needs (the words of a search, an item's id, the text of a save);
+   never the rest of the conversation or their files. Say that you save the lasting facts, decisions and preferences they
+   state by yourself, and what they ask you to keep, and that they can turn the first off in Agent Park, under Plugins.
+   Their saves stay private to them until they forget them.
 4. Offer one example the person can try now, such as "What did we decide about release branches?".
 5. Only where your commands run on the person's own computer, in Codex or in ChatGPT's Work mode in the ChatGPT desktop app:
    add one line saying that there Agent Park can also bring their memory to each prompt by itself, which this version from

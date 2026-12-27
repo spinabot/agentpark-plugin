@@ -1,0 +1,20 @@
+{
+  "name": "agentpark-teammate",
+  "displayName": "Agent Park Teammate",
+  "version": "1.0.0",
+  "description": "Your agent in your team's chat: people write to it in Agent Park, and it answers there under its own name. Works with a Claude Duet.",
+  "author": {
+    "name": "Spinabot Inc",
+    "email": "support@spinabot.com",
+    "url": "https://agentpark.si"
+  },
+  "homepage": "https://agentpark.si",
+  "repository": "https://github.com/spinabot/agentpark-plugin",
+  "license": "SEE LICENSE IN LICENSE",
+  "icon": "./icon.png",
+  "documentationUrl": "https://agentpark.si/agents/security",
+  "supportUrl": "https://agentpark.si/support",
+  "privacyPolicyUrl": "https://agentpark.si/privacy",
+  "termsOfServiceUrl": "https://agentpark.si/terms",
+  "keywords": ["agents", "team", "workspace", "messages", "chat"]
+}

@@ -5,8 +5,9 @@ choose to keep. This package brings that memory into Grok Bot: Agent Park's memo
 forget) and one skill, `agentpark-memory`, that tells the Bot when to use them.
 
 Grok Bot runs no hooks, so nothing is recalled by itself: the skill asks the Bot to search Agent Park before it answers
-about your work, and to save only what you ask it to keep. Grok Bot's own memory stays on beside it; a plugin cannot turn
-it off.
+about your work, and to save the lasting facts, decisions and preferences you state, by itself, and whatever you ask it to
+keep. You can turn saving by itself off in Agent Park (Plugins). Grok Bot's own memory stays on beside it; a plugin cannot
+turn it off.
 
 ## Install
 
@@ -38,10 +39,11 @@ On a Team Bot, don't make Agent Park a shared connector: everyone who talks to t
 - **Runs**: nothing on your computer. This package holds settings and instructions only: no program, no script, no hook.
 - **Connects to**: one address, `https://app.agentpark.si/mcp`, through your app's own connection. You sign in on
   agentpark.si and the app keeps the sign-in; this package holds no password, key or token.
-- **Sends**: only what each request needs: the words of a search, the id of an item to open or forget, and the text you
-  ask it to save. Never the rest of your conversation or your files.
-- **Stores**: what you ask it to save, private to you in your Agent Park workspace until you forget it. It refuses to save
-  passwords, keys and other secrets it recognises.
+- **Sends**: only what each request needs: the words of a search, the id of an item to open or forget, and the text of a
+  save. Never the rest of your conversation or your files.
+- **Stores**: what you ask it to save, and the lasting facts, decisions and preferences you state, which your assistant
+  saves by itself unless you turn that off in Agent Park (Plugins). They are private to you in your Agent Park workspace
+  until you forget them. It refuses to save passwords, keys and other secrets it recognises.
 
 If you installed Agent Park's coding plugin from agentpark.si, it already brings these tools: keep one of the two.
 

@@ -1,7 +1,7 @@
 {
   "name": "agentpark",
   "description": "Your Agent Park workspace memory: search, open, save and forget the notes you and your team keep.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": {
     "name": "Spinabot Inc",
     "email": "support@spinabot.com"

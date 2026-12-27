@@ -32,10 +32,11 @@ Each app asks you to sign in on agentpark.si the first time it uses Agent Park. 
 - **Runs**: nothing on your computer. This package holds settings and instructions only: no program, no script, no hook.
 - **Connects to**: one address, `https://app.agentpark.si/mcp`, through your app's own connection. You sign in on
   agentpark.si and the app keeps the sign-in; this package holds no password, key or token.
-- **Sends**: only what each request needs: the words of a search, the id of an item to open or forget, and the text you
-  ask it to save. Never the rest of your conversation or your files.
-- **Stores**: what you ask it to save, private to you in your Agent Park workspace until you forget it. It refuses to save
-  passwords, keys and other secrets it recognises.
+- **Sends**: only what each request needs: the words of a search, the id of an item to open or forget, and the text of a
+  save. Never the rest of your conversation or your files.
+- **Stores**: what you ask it to save, and the lasting facts, decisions and preferences you state, which your assistant
+  saves by itself unless you turn that off in Agent Park (Plugins). They are private to you in your Agent Park workspace
+  until you forget them. It refuses to save passwords, keys and other secrets it recognises.
 
 If you installed Agent Park's coding plugin from agentpark.si, it already brings these tools: keep one of the two.
 

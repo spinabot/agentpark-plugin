@@ -4,10 +4,11 @@ Agent Park keeps your workspace's memory: the decisions, conventions, project fa
 choose to keep. This folder is the next version of the package listed in the Plugins directory that ChatGPT and Codex
 share: Agent Park's memory tools (search, open, save, list and forget) and eight skills, including a standup, a weekly
 digest, the timeline of a decision and a short guide when you start. It is exactly what goes to the Plugins directory, as
-a ZIP. This folder is version 1.2.1, the next version, for the directory's review; the version listed today is 1.2.0, in
+a ZIP. This folder is version 1.2.2, the next version, for the directory's review; the version listed today is 1.2.0, in
 [../openai/](../openai/).
 
-What is new in it: wherever the assistant's commands run on your own computer (Codex, and ChatGPT's Work mode in the
+What is new in it: the assistant saves the lasting facts, decisions and preferences you state to your private memory by
+itself, unless you turned that off in Agent Park. And wherever the assistant's commands run on your own computer (Codex, and ChatGPT's Work mode in the
 desktop app), the getting-started guide says how to add Agent Park's edition with hooks ([../codex/](../codex/)), which
 brings your memory to each prompt by itself; never on chatgpt.com or in the mobile app. The Plugins directory does not take
 lifecycle hooks, so this version stays memory tools and skills.
@@ -28,10 +29,11 @@ You sign in on agentpark.si and choose Read and save, or Read only. Only ever si
 - **Runs**: nothing on your computer. This package holds settings and instructions only: no program, no script, no hook.
 - **Connects to**: one address, `https://app.agentpark.si/mcp`, through your app's own connection. You sign in on
   agentpark.si and the app keeps the sign-in; this package holds no password, key or token.
-- **Sends**: only what each request needs: the words of a search, the id of an item to open or forget, and the text you
-  ask it to save. Never the rest of your conversation or your files.
-- **Stores**: what you ask it to save, private to you in your Agent Park workspace until you forget it. It refuses to save
-  passwords, keys and other secrets it recognises.
+- **Sends**: only what each request needs: the words of a search, the id of an item to open or forget, and the text of a
+  save. Never the rest of your conversation or your files.
+- **Stores**: what you ask it to save, and the lasting facts, decisions and preferences you state, which your assistant
+  saves by itself unless you turn that off in Agent Park (Plugins). They are private to you in your Agent Park workspace
+  until you forget them. It refuses to save passwords, keys and other secrets it recognises.
 
 If you installed Agent Park's coding plugin from agentpark.si, it already brings these tools: keep one of the two.
 

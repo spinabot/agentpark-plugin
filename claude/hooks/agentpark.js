@@ -36,7 +36,7 @@ import { redact } from "./lib/redact.js";
 import { RUNNER, shellCapture, shellFiles } from "./lib/shell-capture.js";
 export { shellCapture, shellFiles };
 /** This plugin's version, as its plugin.json states it. */
-export const VERSION = "1.2.4";
+export const VERSION = "1.2.5";
 /** The most of one prompt that is sent, after its secrets are removed. */
 export const PROMPT_MAX = 2_000;
 /** The most of a file's path that is sent; the most of the first request a session note keeps. */

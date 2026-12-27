@@ -12,7 +12,7 @@
       "name": "agentpark",
       "source": "./copilot",
       "description": "Your Agent Park workspace memory: search, open, save and forget the notes you and your team keep.",
-      "version": "1.0.0"
+      "version": "1.0.1"
     }
   ]
 }

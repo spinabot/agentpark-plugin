@@ -19,9 +19,13 @@ Answer from this page; do not guess beyond it.
 - **What it adds for Claude**: the repository's own records in memory (its handoffs, and its work records when session
   notes are on) that match a prompt or a file, the last handoff and what earlier sessions did there at the start, and,
   only when the person turned them on (`ruleset`, off by default), Agent Park's working conventions at the start of a
-  conversation; all marked as Agent Park's, for Claude only.
-- **What is kept**: what the person or their team saves, and session notes and work records when session notes are
-  turned on; each person decides about their own. Agent Park's privacy page: https://agentpark.si/privacy.
+  conversation; all marked as Agent Park's, for Claude only. Notes the person may read that are about the prompt come
+  too, their own and those their team shares, even when they name no repository; a connected repository's code and
+  documents come only when the person names them.
+- **What is kept**: what the person or their team saves; the lasting facts, decisions and preferences the person states,
+  which Claude saves by itself, private to them, one sentence each (in Claude Code only once they turned session notes on,
+  elsewhere unless they turned that off); and session notes and work records when session notes are turned on. Each person
+  decides about their own. Agent Park's privacy page: https://agentpark.si/privacy.
 
 - **Remembering**: a plain request to remember something goes to the person's Agent Park memory, not Claude's own memory;
   naming CLAUDE.md or `/memory` in the request keeps it in Claude's own memory.
@@ -30,5 +34,6 @@ Answer from this page; do not guess beyond it.
 
 - In Claude Code, `/config` for this plugin: `ruleset` (working conventions), `file_memory`, `status_row`, `spinner`,
   `answer_line`, `tour`.
-- On the Agent Park Plugins page: session notes, pausing a connection, or removing it.
+- On the Agent Park Plugins page: session notes, and with them all that is saved without being asked; pausing a
+  connection, or removing it.
 - Turning the plugin off in `/plugin` stops all of it; the memory itself stays in Agent Park.

@@ -8,12 +8,14 @@ Agent Park.
   knows about something, save or forget something, hand your work off to your next session or another agent, get a
   standup, a weekly digest or a timeline of a decision, see your figures, or ask how it all works. The
   `agentpark-recall` agent searches memory more deeply when a question needs it.
-- **In Claude Code, automatically**: in a repository, the last handoff saved for it and what earlier sessions did there
-  (the work records kept while you had session notes on) open the conversation, and the repository's own records that
-  match a prompt you type or a file Claude opens are added for Claude, marked as Agent Park's; Agent Park's short
-  working conventions go with the first message if you turn them on. A status row above the prompt shows your
-  workspace, your figures and what memory is doing, the spinner says when Agent Park is at work, and a dim line under
-  an answer says when memory went with it. Secrets are removed on your computer before anything leaves it.
+- **In Claude Code, automatically**: in a repository, the last handoff saved for it and what earlier sessions did
+  there (the work records kept while you had session notes on) open the conversation, and the repository's own records
+  that match a prompt you type or a file Claude opens are added for Claude, marked as Agent Park's. Notes you may read
+  that are about the prompt come too, your own and those your team shares, even when they name no repository; a
+  connected repository's code and documents come only when you name them. Agent Park's short working conventions go
+  with the first message if you turn them on. A status row above the prompt shows your workspace, your figures and
+  what memory is doing, the spinner says when Agent Park is at work, and a dim line under an answer says when memory
+  went with it. Secrets are removed on your computer before anything leaves it.
 
 ## Connect it
 
@@ -80,15 +82,18 @@ Agent Park never sees your Claude sign-in, and this plugin never sees your Agent
    (secrets removed) of up to three test or build runs that passed, and whether every change was seen (a command that
    could have changed files it does not name marks the record "not verified"). A run's output is read on your computer
    only to tell whether it passed; it never leaves.
-6. What you ask Claude to save, through Agent Park's memory tools.
+6. What you ask Claude to save, through Agent Park's memory tools, and the lasting facts, decisions and preferences you
+   state, which Claude saves by itself: in Claude Code only once you turned session notes on, elsewhere unless you turned
+   that off in Agent Park (Plugins).
 
 Never a file's contents, a command's output or Claude's answers.
 
 ### Changes in your session
 
-It adds the memory Agent Park returns for a prompt or a file (the repository's own records that match it) to that prompt
-or that file's result, for Claude, marked as Agent Park's; the last handoff for the repository and what earlier sessions
-did there to the first prompt; and Agent Park's working conventions to the first
+It adds the memory Agent Park returns for a prompt or a file (the repository's own records that match it, and
+the notes you may read that are about the prompt, your own and those your team shares) to that prompt or that file's
+result, for Claude, marked as Agent Park's; the last handoff for the repository and what earlier sessions did there to
+the first prompt; and Agent Park's working conventions to the first
 message of a conversation, the same text for everyone, only when `ruleset` is on (it is off by default). It draws a
 status row, a word beside the spinner and a dim line under answers, which Claude never reads. It keeps the plugin's own
 five channel tools (`plugin_start`, `plugin_context`, `plugin_report`, `plugin_note`, `plugin_work`) out of what Claude

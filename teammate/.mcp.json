@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "agentpark-teammate": {
+      "type": "http",
+      "url": "https://agents.agentpark.si/mcp"
+    }
+  }
+}

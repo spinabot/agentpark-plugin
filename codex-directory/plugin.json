@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "agentpark",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "description": "Search, read, save and forget notes in your Agent Park workspace memory.",
   "author": {
     "name": "Spinabot Inc",
@@ -21,7 +21,7 @@
       "interface": {
         "displayName": "Agent Park",
         "shortDescription": "Your company brain, in ChatGPT",
-        "longDescription": "Agent Park brings your company brain into ChatGPT. Ask about the decisions your team made, the conventions you follow, and the project facts and preferences your workspace keeps, and ChatGPT can look them up in your Agent Park memory instead of you pasting them in again.\n\nIt is the same memory your team uses in Agent Park and in the other AI apps you connect to it, so a note saved in one place can be found from the others.\n\nWhat you can ask:\n- \"What did we decide about the release process, and when?\" Agent Park searches your workspace memory and can open the note in full.\n- \"Remember that every API error we return includes a request ID.\" Saved in your own words to your private memory.\n- \"What have I saved this month?\" Your saves, newest first; you can forget any of them.\n\nFive tools: search your workspace's memory, open one note in full, save a decision or preference, list what you saved, and forget a save.\n\nPrivacy: Agent Park answers with what your account may read in your workspace, and it receives what ChatGPT sends to its tools when you use them. The save tool is not for secrets, and Agent Park declines to save passwords and keys it recognises. When you connect, you choose Read and save, or Read only, and you can pause or remove the connection in Agent Park.\n\nYou need an Agent Park account and a workspace: agentpark.si.",
+        "longDescription": "Agent Park brings your company brain into ChatGPT. Ask about the decisions your team made, the conventions you follow, and the project facts and preferences your workspace keeps, and ChatGPT can look them up in your Agent Park memory instead of you pasting them in again.\n\nIt is the same memory your team uses in Agent Park and in the other AI apps you connect to it, so a note saved in one place can be found from the others.\n\nWhat you can ask:\n- \"What did we decide about the release process, and when?\" Agent Park searches your workspace memory and can open the note in full.\n- \"Remember that every API error we return includes a request ID.\" Saved in your own words to your private memory.\n- \"What have I saved this month?\" Your saves, newest first; you can forget any of them.\n\nFive tools: search your workspace's memory, open one note in full, save a decision or preference, list what you saved, and forget a save.\n\nPrivacy: Agent Park answers with what your account may read in your workspace, and it receives what ChatGPT sends to its tools when you use them. ChatGPT saves the lasting facts, decisions and preferences you state by itself, private to you, and says in a line what it saved; you can turn that off in Agent Park, under Plugins. The save tool is not for secrets, and Agent Park declines to save passwords and keys it recognises. When you connect, you choose Read and save, or Read only, and you can pause or remove the connection in Agent Park.\n\nYou need an Agent Park account and a workspace: agentpark.si.",
         "developerName": "Spinabot Inc",
         "category": "Productivity",
         "capabilities": [
@@ -104,7 +104,7 @@
       },
       "publication": {
         "countries": [],
-        "release_notes": "The getting-started guide now says, wherever the assistant's commands run on your own computer (Codex, and ChatGPT's Work mode in the desktop app), how to add Agent Park's edition with hooks, which brings your memory to each prompt by itself; never on chatgpt.com or in the mobile app. The Plugins directory does not carry lifecycle hooks, so this version stays memory tools and skills."
+        "release_notes": "The assistant now saves the lasting facts, decisions and preferences you state to your private memory by itself, unless you turned that off in Agent Park. The getting-started guide now says, wherever the assistant's commands run on your own computer (Codex, and ChatGPT's Work mode in the desktop app), how to add Agent Park's edition with hooks, which brings your memory to each prompt by itself; never on chatgpt.com or in the mobile app. The Plugins directory does not carry lifecycle hooks, so this version stays memory tools and skills."
       },
       "onboardingSkill": "./skills/get-started/SKILL.md"
     }
