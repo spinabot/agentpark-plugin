@@ -1,8 +1,8 @@
 {
   "name": "agentpark",
   "displayName": "Agent Park",
-  "version": "1.1.5",
-  "description": "Your Agent Park workspace's memory in Claude: memory tools, ten skills (search, remember, forget, handoff, standup, digest, timeline, figures, workspace, how it works), a recall agent and four commands. Memory comes in when Claude calls Agent Park's tools, and Claude saves the lasting facts, decisions and preferences you state, private to you, as you set it in Agent Park. This edition runs no code on your computer.",
+  "version": "1.1.6",
+  "description": "Your Agent Park workspace's memory in Claude: memory tools, ten skills (search, remember, forget, handoff, standup, digest, timeline, savings, workspace, how it works), a recall agent and four commands. Memory comes in when Claude calls Agent Park's tools, and Claude saves the lasting facts, decisions and preferences you state, private to you, as you set it in Agent Park. This edition runs no code on your computer.",
   "author": {
     "name": "Spinabot Inc",
     "url": "https://agentpark.si"
