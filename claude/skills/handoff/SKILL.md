@@ -11,8 +11,8 @@ short names where Agent Park is a connector (Claude.ai, Cowork, other apps).
 ## How
 
 1. Write the handoff from this conversation, at most 15 lines:
-   - first line exactly `Handoff: <owner/name>, <date>` (the repository's owner/name, from `git remote get-url origin` or
-     the folder; the date as `D Mon`), so the next session can find it by that name;
+   - first line exactly `Handoff: <owner/name>, <date>` (the repository's owner and name, or the folder's name;
+     the date as `D Mon`), so the next session can find it by that name;
    - **Done**: what was finished, with the files or commits that matter;
    - **In progress**: what is half done, and where it stands;
    - **Next**: the next steps in order, the first one concrete enough to start at once;

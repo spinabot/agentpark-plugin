@@ -16,7 +16,7 @@ line with your figures and `/agentpark:usage`. Those come with Agent Park's Clau
 
 ## Connect it
 
-You need an Agent Park account (https://agentpark.si). After installing the plugin, connect it once: in Claude Code run
+You need an Agent Park account (https://agentpark.si). Connect the plugin once: in Claude Code open
 `/mcp`, choose `agentpark`, then Authenticate, and sign in on agentpark.si in the browser that opens. In Claude.ai and
 Cowork, this plugin's Agent Park connection asks you to connect the first time you use it. Only ever sign in on
 agentpark.si.
@@ -28,15 +28,19 @@ Commands in Claude Code:
 - `/agentpark:tour`: a short tour of what this plugin does.
 - `/agentpark:sign-in`: how to connect.
 
-A plain request to remember something ("remember that I prefer ...") goes to your Agent Park memory, not Claude's own
-memory; name CLAUDE.md or `/memory` in the request to keep it in Claude's own memory instead.
+A plain request to remember something ("remember that I prefer ...") goes to your Agent Park memory. To keep something in
+Claude's own memory instead, say so in the request.
+
+Claude also saves by itself, private to you and one sentence each, the lasting facts, decisions and preferences you
+state: in Claude Code only once you turned session notes on, elsewhere unless you turned it off. The switch is in Agent
+Park, under Plugins; with it off, Claude saves only what you ask it to.
 
 ## What this plugin runs, sends and stores
 
 ### Runs
 
 Nothing on your computer. The plugin is text that Claude reads (ten skills, one agent, four commands) and one
-connection to Agent Park. It has no hooks, scripts or programs, and it keeps no file of its own.
+connection to Agent Park. It holds no scripts and no programs, and it keeps no file of its own.
 
 ### Connects to
 
@@ -51,14 +55,15 @@ Only what Claude puts in a call to one of Agent Park's six memory tools, when it
 1. `memory_search`: the words of a search, which Claude writes from your request.
 2. `memory_read` and `list_saved`: an item's id; for a list, how many of your own saves to show and where the last page
    ended.
-3. `remember`: what you asked Claude to save (a short statement, and a line on what it is about). A handoff is saved
-   this way too, once you agree to it.
+3. `remember`: what you asked Claude to save, and the lasting facts, decisions and preferences you state, as
+   said above (each a short statement, with a line on what it is about, and whether you asked for it). A handoff
+   is saved this way too, once you agree to it.
 4. `forget`: the id, or the exact words, of a save you asked to remove.
 5. `whoami`: nothing but the call itself.
 
-Nothing goes to Agent Park by itself: not your prompts, your files, a command's output or Claude's answers. The skills
-tell Claude never to save secrets, credentials, whole conversations or file contents, and Agent Park refuses text that
-looks like a credential.
+Your prompts, your files, a command's output and Claude's answers are never sent as they are. The skills
+tell Claude never to save secrets, passwords, whole conversations or file contents, and Agent Park refuses text that
+looks like a password or a key.
 
 ### Changes in your session
 
@@ -71,7 +76,7 @@ This plugin shows and sends no figures: no token counts and no usage. Your figur
 
 ### Never
 
-It never changes your permissions or settings, approves a tool call, reads credentials from your environment, runs a
+It never changes your permissions or settings, approves a tool call, reads passwords or keys from your computer, runs a
 program on your computer, or sends anything anywhere but `https://app.agentpark.si/mcp`.
 
 ## More
@@ -79,5 +84,5 @@ program on your computer, or sends anything anywhere but `https://app.agentpark.
 Privacy: https://agentpark.si/privacy. Security: https://agentpark.si/plugins/security. Support:
 https://agentpark.si/support. Terms: https://agentpark.si/terms.
 
-Published by Spinabot Inc. under the Agent Park Plugin Licence (LICENSE): you may install and run this plugin,
-unchanged, with Agent Park; you may read it to check what it does.
+Published by Spinabot Inc. under the Agent Park Plugin Licence (LICENSE): you may use this plugin, unchanged,
+with Agent Park; you may read it to check what it does.

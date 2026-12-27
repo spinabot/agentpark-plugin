@@ -13,18 +13,21 @@ Answer from this page; do not guess beyond it.
   no code on the computer and adds nothing to a conversation by itself: memory comes in only when Claude calls one of
   Agent Park's tools.
 - **What leaves the computer**: only what Claude puts in a call to one of Agent Park's tools: the words of a search, an
-  item's id, what the person asked to save, and the id or exact words of a save they asked to forget. Never a prompt, a
-  file, a command's output or Claude's answers by themselves.
+  item's id, what the person asked to save, the lasting facts, decisions and preferences they state (as
+  said below), and the id or exact words of a save they asked to forget. Never a prompt, a file, a command's output or
+  Claude's answers as they are.
 - **What it adds for Claude**: only what a tool returns when Claude calls it, as reference material.
-- **What is kept**: what the person or their team saves; each person decides about their own. Agent Park's privacy page:
+- **What is kept**: what the person or their team saves, and the lasting facts, decisions and preferences the person
+  states, which Claude saves by itself, private to them, one sentence each (in Claude Code only once
+  they turned session notes on, elsewhere unless they turned that off). Each person decides about their own. Agent Park's privacy page:
   https://agentpark.si/privacy.
-- **Remembering**: a plain request to remember something goes to the person's Agent Park memory, not Claude's own memory;
-  naming CLAUDE.md or `/memory` in the request keeps it in Claude's own memory.
+- **Remembering**: a plain request to remember something goes to the person's Agent Park memory. Where they ask for
+  Claude's own memory by name, it is kept there instead.
 - **Not in this plugin**: memory added by itself for each prompt the person types, Agent Park's working conventions,
   and a status line with their figures and `/agentpark:usage` come with Agent Park's Claude Code edition from
   agentpark.si.
 
 ## Turning things off
 
-- On the Agent Park Plugins page: pausing a connection, or removing it.
-- Turning the plugin off (in Claude Code, `/plugin`) stops all of it; the memory itself stays in Agent Park.
+- On the Agent Park Plugins page: saving without being asked, pausing a connection, or removing it.
+- Turning the plugin off in Claude stops all of it; the memory itself stays in Agent Park.
