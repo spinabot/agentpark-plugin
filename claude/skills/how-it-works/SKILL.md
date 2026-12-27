@@ -8,7 +8,7 @@ description: "How Agent Park memory works in Claude: what it sends and keeps, pr
 Answer from this page; do not guess beyond it.
 
 - **What it is**: the person's Agent Park workspace memory (their own saves, their team's decisions and conventions),
-  reached through one connection to `https://app.agentpark.si/mcp`, signed in once on agentpark.si.
+  reached through one connection to Agent Park's own server, signed in once on Agent Park's website.
 - **What this plugin is**: Agent Park's memory tools, ten skills, the `agentpark-recall` agent and four commands. It runs
   no code on the computer and adds nothing to a conversation by itself: memory comes in only when Claude calls one of
   Agent Park's tools.
@@ -19,13 +19,13 @@ Answer from this page; do not guess beyond it.
 - **What it adds for Claude**: only what a tool returns when Claude calls it, as reference material.
 - **What is kept**: what the person or their team saves, and the lasting facts, decisions and preferences the person
   states, which Claude saves by itself, private to them, one sentence each (in Claude Code only once
-  they turned session notes on, elsewhere unless they turned that off). Each person decides about their own. Agent Park's privacy page:
-  https://agentpark.si/privacy.
+  they turned session notes on, elsewhere unless they turned that off). Each person decides about their own. The whole of it stands
+  in Agent Park's privacy policy, linked on this plugin's page and in its README.
 - **Remembering**: a plain request to remember something goes to the person's Agent Park memory. Where they ask for
   Claude's own memory by name, it is kept there instead.
 - **Not in this plugin**: memory added by itself for each prompt the person types, Agent Park's working conventions,
-  and a status line with their figures and `/agentpark:usage` come with Agent Park's Claude Code edition from
-  agentpark.si.
+  and a status line with their figures and `/agentpark:usage` come with Agent Park's Claude Code edition,
+  from Agent Park's website.
 
 ## Turning things off
 

@@ -6,7 +6,7 @@ description: Search the person's Agent Park memory for earlier decisions, conven
 # Search Agent Park memory
 
 This plugin connects Claude to Agent Park. Its memory tools are named `mcp__plugin_agentpark_agentpark__<tool>` in Claude Code, and by their
-short names where Agent Park is a connector (Claude.ai, Cowork, other apps).
+short names where Agent Park is a connector (the Claude apps, Cowork, other apps).
 
 - `memory_search`: `query` in plain words, written the way the fact would be written (names, paths, identifiers, error
   text); `limit` is optional (8 by default, at most 20).

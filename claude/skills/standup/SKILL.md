@@ -6,7 +6,7 @@ description: A standup or end-of-day summary of what the person did, from their 
 # Standup from Agent Park memory
 
 This plugin connects Claude to Agent Park. Its memory tools are named `mcp__plugin_agentpark_agentpark__<tool>` in Claude Code, and by their
-short names where Agent Park is a connector (Claude.ai, Cowork, other apps).
+short names where Agent Park is a connector (the Claude apps, Cowork, other apps).
 
 ## How
 

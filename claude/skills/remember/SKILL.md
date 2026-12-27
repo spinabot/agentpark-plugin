@@ -7,7 +7,7 @@ when_to_use: E.g. "we moved the launch to March", "our rule is X", "I prefer X",
 # Save to Agent Park memory
 
 This plugin connects Claude to Agent Park. Its memory tools are named `mcp__plugin_agentpark_agentpark__<tool>` in Claude Code, and by their
-short names where Agent Park is a connector (Claude.ai, Cowork, other apps).
+short names where Agent Park is a connector (the Claude apps, Cowork, other apps).
 
 - `remember`: `text`, one short, self-contained statement in the person's words; `about`, one line on what it is about
   (optional); `asked`, "yes" when the person asked you to keep it, "no" when you save it by yourself.

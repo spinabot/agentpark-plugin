@@ -6,7 +6,7 @@ description: Delete or remove what the person saved to their Agent Park memory (
 # Forget something in Agent Park memory
 
 This plugin connects Claude to Agent Park. Its memory tools are named `mcp__plugin_agentpark_agentpark__<tool>` in Claude Code, and by their
-short names where Agent Park is a connector (Claude.ai, Cowork, other apps).
+short names where Agent Park is a connector (the Claude apps, Cowork, other apps).
 
 - `list_saved`: the person's own saves, newest first, with their ids (`limit`, `cursor` for the next page).
 - `forget`: by `id` (or `ids`, up to 20), exactly as the list or a search gave them; or by `text`, the save's exact words.
