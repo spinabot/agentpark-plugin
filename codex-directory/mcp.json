@@ -8,6 +8,26 @@
         "com.openai": {
           "auth": {
             "type": "oauth",
+            "authorizationUrl": "https://app.agentpark.si/oauth/authorize",
+            "tokenUrl": "https://app.agentpark.si/oauth/token",
+            "registrationUrl": "https://app.agentpark.si/oauth/register",
+            "revocationUrl": "https://app.agentpark.si/oauth/revoke",
+            "authorizationServerBase": "https://app.agentpark.si",
+            "resource": "https://app.agentpark.si/mcp",
+            "defaultScopes": [
+              "memory.read",
+              "memory.write"
+            ],
+            "baseScopes": [],
+            "scopesSupported": [
+              "memory.read",
+              "memory.write"
+            ],
+            "tokenEndpointAuthMethodsSupported": [
+              "none"
+            ],
+            "authorizationResponseIssParameterSupported": true,
+            "oidcEnabled": false,
             "client": {
               "mode": "cimd"
             }
