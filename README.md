@@ -4,11 +4,12 @@ The official Agent Park plugin for Claude: your Agent Park workspace's memory in
 
 - `claude/` is the plugin. Find it in Claude's plugin directory (search for Agent Park). Then connect it once: open
   `/mcp`, choose `agentpark`, then Authenticate, and sign in on agentpark.si.
-- It connects to one address only, `https://app.agentpark.si/mcp`, through Claude's own connection. It holds no
-  password or token of its own.
-- This edition runs no code on your computer: it is ten skills, one agent, four commands and that one connection. What
-  it sends and stores is written out in [claude/README.md](claude/README.md), under "What this plugin runs, sends and
-  stores".
+- It connects to Agent Park only: the memory tools to `https://app.agentpark.si/mcp`, through Claude's own connection;
+  in Claude Code, once you type `/agentpark:sign-in`, one small program of this plugin's hooks to
+  `https://app.agentpark.si`, so that what your workspace knows comes with each prompt.
+- That program is `claude/hooks/agentpark.mjs`, plain JavaScript, every line readable. Until you sign the computer in it
+  sends nothing. What it runs, sends and stores is written out in [claude/README.md](claude/README.md), under "What this
+  plugin runs, sends and stores".
 
 Agent Park: https://agentpark.si. Privacy: https://agentpark.si/privacy. Support: https://agentpark.si/support.
 

@@ -1,6 +1,9 @@
 ---
 name: forget
-description: Delete or remove what the person saved to their Agent Park memory ("remove what I saved about X"). Not for "never mind" or "forget it" in conversation, or for files or commits.
+description: >-
+  Delete what the person saved to their Agent Park memory. Use for "forget what I saved about X", "remove that note
+  from my memory", "that's no longer true, delete it". Not for "never mind" or "forget it" in conversation, or for
+  files or commits.
 ---
 
 # Forget something in Agent Park memory

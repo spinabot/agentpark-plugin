@@ -1,6 +1,10 @@
 ---
 name: search
-description: Search the person's Agent Park memory for earlier decisions, conventions, project or customer facts and preferences not in this conversation.
+description: >-
+  Search the person's Agent Park memory for what is not in this conversation: earlier decisions, conventions, project
+  or customer facts, preferences. Use for "what did we decide about X", "why do we do it this way", "have we tried
+  this before", "what do we know about X", "as we agreed", "last time", and before asking the person for a fact that
+  may be recorded.
 ---
 
 # Search Agent Park memory
@@ -17,6 +21,7 @@ short names where Agent Park is a connector (the Claude apps, Cowork, other apps
 - Before asking the person for a fact that may already be recorded: a decision, a convention, a name, a date.
 - When the task continues earlier work, or names a project, customer, system or incident you have not seen here.
 - When the person says "as we agreed", "last time", "why did we", or asks what is known about something.
+- In Claude Code, notes about the prompt may have come with it already, marked as Agent Park's: use those first.
 
 Do not search for general knowledge, or for what this conversation or the repository already shows. If this
 conversation already holds what Agent Park returned, use that first, and search only for what it lacks. One search,

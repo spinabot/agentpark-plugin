@@ -1,6 +1,8 @@
 ---
 name: standup
-description: A standup or end-of-day summary of what the person did, from their Agent Park memory.
+description: >-
+  A standup or end-of-day summary of what the person did, from their Agent Park memory. Use for "write my standup",
+  "what did I do yesterday", "sum up my day", "what did I get done".
 ---
 
 # Standup from Agent Park memory
