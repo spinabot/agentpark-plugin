@@ -1,8 +1,6 @@
 ---
 name: timeline
-description: >-
-  When something was first discussed or decided, and how it changed since, from the person's Agent Park memory. Use
-  for "when did we decide X", "how did we end up with X", "the history of X", "since when do we do X".
+description: When something was first discussed or decided, and how it changed, from the person's Agent Park memory.
 ---
 
 # Timeline from Agent Park memory

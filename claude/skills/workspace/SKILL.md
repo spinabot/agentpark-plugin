@@ -1,8 +1,6 @@
 ---
 name: workspace
-description: >-
-  Which Agent Park workspace or account is connected, or how to switch to another. Use for "which workspace am I on",
-  "who am I signed in as in Agent Park", "switch my workspace".
+description: Which Agent Park workspace or account is connected, or how to switch to another.
 ---
 
 # Agent Park workspace
@@ -18,5 +16,3 @@ short names where Agent Park is a connector (the Claude apps, Cowork, other apps
 2. To use another workspace: in Claude Code run `/mcp`, choose agentpark, then Authenticate, and pick the workspace when
    signing in on Agent Park's website; in other apps, reconnect Agent Park in the app's connector settings. Only ever sign in on
    Agent Park's own website.
-3. In Claude Code, automatic memory is signed in by itself and may use another workspace: `/agentpark:status` says which,
-   and `/agentpark:sign-out`, then `/agentpark:sign-in`, picks another.

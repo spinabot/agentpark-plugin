@@ -1,9 +1,6 @@
 ---
 name: digest
-description: >-
-  What was saved or decided over a stretch of days, from the person's Agent Park memory: a digest of the week or of
-  any period. Use for "what happened this week", "weekly recap", "what did we decide lately", "summarize the last two
-  weeks". For one project's state use catch-up; for one person's day use standup.
+description: A weekly or two-week digest of what was saved or decided in the person's Agent Park memory.
 ---
 
 # Digest of Agent Park memory

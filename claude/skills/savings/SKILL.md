@@ -1,8 +1,6 @@
 ---
 name: savings
-description: >-
-  The person's Agent Park figures: what it saves, whether memory pays for itself, how cost and tokens are counted. Use
-  for "what does Agent Park save me", "is memory worth its cost", "how are my tokens counted".
+description: "The person's Agent Park figures: what it saves, whether memory pays for itself, how cost and tokens are counted."
 ---
 
 # Agent Park figures
