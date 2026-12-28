@@ -61,10 +61,12 @@ Agent Park never sees your Claude sign-in, and this plugin never sees your Agent
 
 ### Sends
 
-1. With each prompt you type in a repository: at most its first 2,000 characters, after the secrets in it (keys, tokens,
-   passwords, private keys) are removed on your computer, and the repository's name, so Agent Park can find what your
-   memory holds for this repository. Outside a repository no prompt is sent. Prompts that you did not type (a tool's, a
-   background task's, another agent's) are never sent.
+1. Of each prompt you type in a repository, after the secrets in it (keys, tokens, passwords, private keys) and what you
+   marked `<private>` are removed on your computer: its own sentence, at most 512 characters (a short prompt as you typed
+   it, of a longer one the paragraph that asks, or its beginning; never a code block), and up to 24 single words of the
+   rest, with the repository's name, so Agent Park can find what your memory holds for this repository. Outside a
+   repository nothing of a prompt is sent. Prompts that you did not type (a tool's, a background task's, another
+   agent's) are never sent.
 2. When Claude opens or changes a file in a repository (`file_memory` on): that file's path inside your project (for a
    file outside it, its name alone) and the repository's name, once per file in a conversation. Never its contents.
 3. After each turn: numbers only (the turn's token counts and model, and your plan's usage percentages where Claude
@@ -75,8 +77,8 @@ Agent Park never sees your Claude sign-in, and this plugin never sees your Agent
    conversation (Agent Park keeps only a digest of it).
 5. Only if you turned session notes on in Agent Park: at the end of a turn when it changed, at a compaction and when
    the session ends, a short note (the folder's name, your first request with its secrets removed and cut to 200
-   characters, how many requests you made, and the names of up to eight files Claude changed). Agent Park keeps it in
-   your private memory. With it, at the end of each turn in a repository when it changed, the session's work record, so
+   characters, how long ago you sent it, how many requests you made, and the names of up to eight files Claude changed).
+   Agent Park keeps it in your private memory. With it, at the end of each turn in a repository when it changed, the session's work record, so
    your next session there knows what was done: the same first request and count, the paths inside your project (for a
    file outside it, its name alone) of up to eight files Claude changed and of up to eight it read, the commands
    (secrets removed) of up to three test or build runs that passed, and whether every change was seen (a command that

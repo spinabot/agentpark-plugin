@@ -1,8 +1,8 @@
 {
   "name": "agentpark-teammate",
   "displayName": "Agent Park Teammate",
-  "version": "1.0.1",
-  "description": "Your agent in your team's chat: people write to it in Agent Park, and it answers there under its own name. Works with a Claude Duet.",
+  "version": "1.0.2",
+  "description": "Write to your own Claude from Agent Park, your team's workspace, and read its answer there. A colleague's request waits for approval first. Works with a Claude Duet.",
   "author": {
     "name": "Spinabot Inc",
     "email": "support@spinabot.com",

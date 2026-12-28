@@ -9,8 +9,9 @@ Answer from this page; do not guess beyond it.
 
 - **What it is**: the person's Agent Park workspace memory (their own saves, their team's decisions and conventions),
   reached through one connection to `https://app.agentpark.si/mcp`, signed in once on agentpark.si.
-- **What leaves the computer** (Claude Code), in a repository: each typed prompt, its first 2,000 characters after
-  secrets are removed on the computer; the path inside the project of a file Claude opens (never its contents); the
+- **What leaves the computer** (Claude Code), in a repository: of each typed prompt its own sentence, at most
+  512 characters and never a code block, and up to 24 single words of the rest, after secrets and what the person marked
+  `<private>` are removed on the computer; the path inside the project of a file Claude opens (never its contents); the
   repository's name with these and at a session's start (outside a repository no prompt or file path is sent); numbers
   only after each turn (token counts, the plan's usage percentages); and, only when the person turned session notes on,
   a short session note and the session's work record (the paths of files Claude changed and read, the commands of

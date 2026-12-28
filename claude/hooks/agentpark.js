@@ -7,9 +7,10 @@
 // and writes your figures: nothing here ranks, prices or counts.
 //
 // What leaves your computer, and when (the README says the same, under "What this plugin runs, sends and stores"):
-//   - each prompt you type in a repository: its first 2,000 characters, after the secrets in them are removed here
-//     (lib/redact.js), and the repository's name (owner/name), so Agent Park can find what your memory holds for this
-//     repository; outside a repository no prompt is sent, since nothing could come back;
+//   - of each prompt you type in a repository, after the secrets in it are removed here (lib/redact.js): its own sentence, at
+//     most 512 characters and never a code block, and single words of the rest (lib/asked.js), with the repository's name
+//     (owner/name), so Agent Park can find what your memory holds for this repository; outside a repository nothing of a
+//     prompt is sent, since nothing could come back;
 //   - when Claude opens or changes a file in a repository (`file_memory` on): that file's path inside your project (a file
 //     outside it by its name alone) and the repository's name, never its contents;
 //   - after each turn: numbers only (the turn's token counts and model, your plan's usage percentages), for your figures;
@@ -31,19 +32,14 @@
 // with that prompt or file (marked as Agent Park's, for Claude only), and Agent Park's working conventions go with the first prompt of a conversation only when you set
 // `ruleset` to on (off by default from 1.1.1). This plugin holds no conversation out to measure: every conversation gets
 // what Agent Park adds.
+import { askedOf, withoutPrivate } from "./lib/asked.js";
 import { CALL_TIMEOUT_MS, CHANNEL_TOOLS, call, connect, strings, text } from "./lib/channel.js";
-import { redact } from "./lib/redact.js";
-import { RUNNER, shellCapture, shellFiles } from "./lib/shell-capture.js";
+import { shellCapture, shellFiles } from "./lib/shell-capture.js";
+import { cleaned, FIRST_REQUEST_MAX, NOTE_FILES_MAX, passingCheck, pathToSend, repoNameOf, WORK_CHECKS_MAX, workEvent, workLists, workState } from "./lib/work.js";
 export { shellCapture, shellFiles };
+export { cleaned, FIRST_REQUEST_MAX, NOTE_FILES_MAX, passingCheck, PATH_MAX, pathToSend, repoNameOf, WORK_CHECKS_MAX, workEvent, workLists, workState } from "./lib/work.js";
 /** This plugin's version, as its plugin.json states it. */
-export const VERSION = "1.2.5";
-/** The most of one prompt that is sent, after its secrets are removed. */
-export const PROMPT_MAX = 2_000;
-/** The most of a file's path that is sent; the most of the first request a session note keeps. */
-export const PATH_MAX = 300;
-export const FIRST_REQUEST_MAX = 200;
-/** A session note names at most this many changed files. */
-export const NOTE_FILES_MAX = 8;
+export const VERSION = "1.2.6";
 /** Claude Code's system-prompt section for its own file memory (its `prompt.section` name). */
 export const HOST_MEMORY_SECTION = "memory";
 /** The block name the working conventions go under in the first message's context. */
@@ -54,7 +50,6 @@ const PERSON_ORIGINS = new Set(["composer", "bridge", "sdk", "slack-ping"]);
 const FULL_PLUGIN_ID = "agentpark@agentpark";
 /** Claude Code's tools that open a file (memory may be looked up for it) and those that change one (a note names it). */
 const FILE_TOOLS = new Set(["Read", "Edit", "Write", "MultiEdit", "NotebookEdit"]);
-const CHANGE_TOOLS = new Set(["Edit", "Write", "MultiEdit", "NotebookEdit"]);
 /** The tour: one hint under the status row per step, about what is right above it. Shown once per computer. */
 export const TOUR_VERSION = 1;
 export const TOUR = Object.freeze([
@@ -126,38 +121,10 @@ export function personText(e) {
     const trimmed = typeof words === "string" ? words.trim() : "";
     return trimmed === "" ? null : trimmed;
 }
-/** The text as it may leave the computer: its secrets removed, at most `max` characters; null when the rules could not run. */
-export function cleaned(words, max) {
-    const result = redact(words);
-    if (!result.ok)
-        return null;
-    return result.text.slice(0, max);
-}
-/** The prompt as it may leave the computer. */
+/** What of the prompt may leave the computer: its own sentence and single words (lib/asked.js), secrets out first; null when nothing is asked. */
 export function promptToSend(words) {
-    return cleaned(words, PROMPT_MAX);
-}
-/** A file's path as it may leave the computer: inside the project, relative to it; outside it, the file's name alone. */
-export function pathToSend(file, cwd) {
-    const trimmed = file.trim();
-    if (trimmed === "")
-        return null;
-    const base = cwd.replace(/[\\/]+$/, "");
-    const inside = base !== "" && (trimmed.startsWith(`${base}/`) || trimmed.startsWith(`${base}\\`));
-    const relative = inside ? trimmed.slice(base.length + 1) : /^([a-zA-Z]:)?[\\/]/.test(trimmed) || trimmed.startsWith("~") ? (trimmed.split(/[\\/]/).pop() ?? "") : trimmed;
-    if (relative === "" || relative.split(/[\\/]/).includes(".."))
-        return null;
-    // One form on every computer: a Windows path's backslashes become slashes before it leaves.
-    return cleaned(relative.replace(/\\/g, "/"), PATH_MAX);
-}
-/** The repository's name as owner/name (from Claude Code, else its origin's address), or null: never a path on this computer. */
-export function repoNameOf(repo) {
-    if (!repo)
-        return null;
-    if (repo.internal === true && typeof repo.name === "string" && /^[\w.-]+\/[\w.-]+$/.test(repo.name))
-        return repo.name;
-    const found = typeof repo.remote === "string" ? /[:/]([\w.-]+)\/([\w.-]+?)(?:\.git)?\/?$/.exec(repo.remote.trim()) : null;
-    return found ? `${found[1]}/${found[2]}`.slice(0, 200) : null;
+    const clean = cleaned(words, Infinity);
+    return clean === null ? null : askedOf(clean) || null;
 }
 /** This conversation's state. */
 function conversationOf(session) {
@@ -343,78 +310,6 @@ async function sendNote($, session, at) {
     if (answer.ok)
         held.lastNote = sent;
 }
-/** At most this many passing checks go in a work record. */
-export const WORK_CHECKS_MAX = 3;
-const FAILED = /FAILED \(|^FAIL[:\s]|^ERROR:|\b[1-9]\d* (failed|errors?)\b|Traceback \(most recent call last\)/m;
-const PASSED = /^OK\b|\b\d+ passed\b|^ok\s|\bPASS\b|\btests? passed\b|^\s*Ran \d+ tests?/m;
-/**
- * A command worth keeping for the next session in this repository: a test or build run (by its first word) whose run
- * passed, judged from its output here (never sent), or null. Only the command leaves, secrets removed, at most 200
- * characters; a piped run is judged by its output too.
- */
-export function passingCheck(command, ran) {
-    const run = command.trim();
-    // A script is not a check: a heredoc or a command over several lines never becomes one.
-    if (run === "" || /<<|\n/.test(run))
-        return null;
-    const segment = run.split(/&&|\|\||;|\|/).map(part => part.trim().replace(/^\(+/, "").replace(/\)+$/, "").trim()).find(part => RUNNER.test(part));
-    if (segment === undefined)
-        return null;
-    // The runner's own words: no redirection, no path outside the project (an absolute path, a home, a parent folder).
-    const check = segment.replace(/\s+\d?>>?\s*\S+|\s+\d>&\d/g, "").replace(/\s+/g, " ").trim();
-    if (check.split(" ").some(word => /^(\/|~|\.\.\/)/.test(word) || word.includes("/../")))
-        return null;
-    if (!ran || typeof ran !== "object")
-        return null;
-    const result = ran;
-    if (result.deny !== undefined || result.isError === true)
-        return null;
-    const record = (result.result && typeof result.result === "object" ? result.result : result);
-    if (record.interrupted === true)
-        return null;
-    const output = `${typeof record.stdout === "string" ? record.stdout : ""}\n${typeof record.stderr === "string" ? record.stderr : ""}`;
-    if (FAILED.test(output) || !PASSED.test(output))
-        return null;
-    return cleaned(check, 200);
-}
-/** How many changed files a conversation holds for its record (every one keeps its file out of the read list). */
-const CHANGED_HELD_MAX = 200;
-export function workState() { return { changed: [], read: new Map(), unverified: false }; }
-/**
- * One tool use into the session's work (this plugin starts no program, so
- * Claude Code's changed files are its edit tools' exact paths (Edit, Write, MultiEdit, NotebookEdit) and what the command
- * reading names): a Bash command the reading cannot prove read-only, a sub-agent's or a failed one's too, makes the record
- * "not verified", since it may have changed files nobody named. `path` is already the path inside the project.
- */
-export function workEvent(state, event, root) {
-    if (event.tool === "Bash") {
-        const seen = shellCapture(event.command ?? "", root);
-        if (!seen.readOnly)
-            state.unverified = true;
-        if (event.agent === true || event.ok === false)
-            return;
-        for (const file of seen.read)
-            state.read.set(file, (state.read.get(file) ?? 0) + 1);
-        for (const file of seen.changed)
-            if (!state.changed.includes(file) && state.changed.length < CHANGED_HELD_MAX)
-                state.changed.push(file);
-        return;
-    }
-    // any other tool that is not a known reader (an MCP filesystem or editing tool, a tool added later) may have written
-    if (!CHANGE_TOOLS.has(event.tool) && !READ_TOOLS.has(event.tool) && !/^mcp__(?:plugin_agentpark_)?agentpark__/.test(event.tool)) {
-        state.unverified = true;
-        return;
-    }
-    if (event.path === undefined || event.ok === false)
-        return;
-    if (CHANGE_TOOLS.has(event.tool) && !state.changed.includes(event.path) && state.changed.length < CHANGED_HELD_MAX)
-        state.changed.push(event.path);
-    if (event.tool === "Read" && event.agent !== true)
-        state.read.set(event.path, (state.read.get(event.path) ?? 0) + 1);
-}
-/** Claude Code's tools that change no file (Agent Park's own memory tools aside, which keep memory, not files). */
-const READ_TOOLS = new Set(["Read", "Glob", "Grep", "LS", "WebFetch", "WebSearch", "TodoWrite", "TodoRead", "Task", "Agent", "NotebookRead", "BashOutput",
-    "KillShell", "KillBash", "ExitPlanMode", "AskUserQuestion", "ToolSearch", "ListMcpResourcesTool", "ReadMcpResourceTool", "Skill", "SlashCommand"]);
 /**
  * The work record's arguments, by what the server's channel core keeps: a core of
  * 1.6.1 or later keeps `verified` and writes the marker. An older core (or one that names no version) gets no work record at
@@ -435,17 +330,6 @@ function coreKeepsMarker(core) {
     if (minor !== 6)
         return minor > 6;
     return patch > 1 || (patch === 1 && at[4] === undefined);
-}
-/**
- * A work record's two lists: the first files changed (at most NOTE_FILES_MAX) and the files read most, never one the session
- * changed, capped or not (an edited ninth file never stays in the read list).
- */
-export function workLists(changed, read) {
-    const edited = new Set(changed);
-    return {
-        changed: changed.slice(0, NOTE_FILES_MAX),
-        read: [...read.entries()].filter(([file]) => !edited.has(file)).sort((a, b) => b[1] - a[1]).slice(0, NOTE_FILES_MAX).map(([file]) => file),
-    };
 }
 /**
  * Coding memory: this session's work in its repository, sent at each top-level turn's end when it changed:
@@ -585,9 +469,9 @@ export function register(on, raw) {
         }
         const words = personText(e);
         const prompt = words === null ? null : promptToSend(words);
-        if (prompt !== null) {
-            // Recall is scoped to the session's repository: outside one nothing can come back, so the prompt is not sent.
-            if (repoName !== null) {
+        if (words !== null) {
+            // Recall is scoped to the session's repository: outside one nothing can come back, so nothing of the prompt is sent.
+            if (prompt !== null && repoName !== null) {
                 const server = connection.server;
                 const repo = repoName;
                 const answer = await doing($, ACTIVITY.recalling, () => call($, server, CHANNEL_TOOLS.context, { prompt, session, given: [...held.keys, ...startGiven].slice(-200), repo }, CALL_TIMEOUT_MS.context));
@@ -600,7 +484,7 @@ export function register(on, raw) {
                         held.keys.add(key); });
                 }
             }
-            const first = cleaned(words ?? "", FIRST_REQUEST_MAX);
+            const first = cleaned(withoutPrivate(words ?? "").trim(), FIRST_REQUEST_MAX) || null;
             const at = Date.now();
             commits.push(() => { held.requests += 1; if (held.first === null && first !== null) {
                 held.first = first;
