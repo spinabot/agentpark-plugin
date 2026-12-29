@@ -80,13 +80,16 @@ software, and it is what the hooks and the memory tools run from then on. Your s
 3. When a turn ends: the usage figures Codex reports (token counts and the model).
 4. Only if you turned session notes on in Agent Park: a short note of what you asked in the session, and in a repository
    the session's work record (the paths of files changed and read, and the commands of checks that passed, secrets
-   removed). Never a file's contents or a command's output.
+   removed). Once Codex told you so in one line, the record can also hold the names of the functions changed (never their
+   code), which check failed first, how long it took and whether the change was undone later. Never a file's contents or
+   a command's output.
 5. What you ask Codex to save, through Agent Park's memory tools.
 
 ### Changes in your session
 
 It adds what your memory holds for a prompt to that prompt, for Codex, marked as Agent Park's, and at the start of a chat
-in a repository up to three records of what earlier sessions did there. It lets Agent Park's read-only memory tools run
+in a repository up to three records of what earlier sessions did there, with what is gone since: for that it looks on your
+computer whether the files they name are still there. It lets Agent Park's read-only memory tools run
 without an approval prompt, unless your own Codex settings ask first. When a turn ends having said it would change a file
 it did not change, it may ask Codex once to go on.
 

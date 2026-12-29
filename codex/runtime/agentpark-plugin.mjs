@@ -3,7 +3,7 @@
 //
 // Codex starts Agent Park's hooks and its memory server through runtime/agentpark-launch.mjs, which runs the newest complete copy
 // of Agent Park's runtime on this computer: one staged in ~/.agentpark/runtime/<version>/, or this file. This folder states version
-// 0.1.1, below every runtime, so this file runs only while no runtime is staged here. Its one job is to put the runtime there, the
+// 0.1.2, below every runtime, so this file runs only while no runtime is staged here. Its one job is to put the runtime there, the
 // way Agent Park's own connect line does:
 //
 //   1. It starts the setup in the background, and says so in one line, only in a chat a person types in: at the chat's start, at
@@ -32,7 +32,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 /** This folder's version: below every runtime, so the launcher prefers any staged runtime to this file. */
-export const VERSION = "0.1.1";
+export const VERSION = "0.1.2";
 export const DEFAULT_SERVER = "https://app.agentpark.si";
 /** A setup this old is over, whatever its process says (the sign-in's code lasts ten minutes). */
 export const SETUP_LASTS_MS = 15 * 60_000;
